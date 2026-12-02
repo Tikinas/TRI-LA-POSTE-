@@ -1,0 +1,412 @@
+======================================================
+  PARAMÈTRES DE L'INSTANCE
+======================================================
+Sorties physiques (Bacs) : 40
+Tournées à traiter       : 100
+Capacité d'un bac        : 60
+Sessions optimales       : 5
+------------------------------------------------------
+Objets max (m_max)       : 28
+K_max                    : 200  (5 sessions × 40 bacs)
+Charge cible (L*)        : 300.0
+MAD naïf (référence)     : 260.45
+======================================================
+Set parameter Username
+Academic license - for non-commercial use only - expires 2027-04-26
+Set parameter TimeLimit to value 300
+Set parameter MIPGap to value 0.0001
+
+=== FENÊTRAGE DES TOURNÉES ===
+Tournée 1 | taille=17 | petite | fenêtre=1:40
+Tournée 2 | taille=24 | petite | fenêtre=1:40
+Tournée 3 | taille=21 | petite | fenêtre=1:40
+Tournée 4 | taille=19 | petite | fenêtre=1:40
+Tournée 5 | taille=22 | petite | fenêtre=1:40
+Tournée 6 | taille=25 | petite | fenêtre=1:40
+Tournée 7 | taille=17 | petite | fenêtre=1:40
+Tournée 8 | taille=20 | petite | fenêtre=1:40
+Tournée 9 | taille=22 | petite | fenêtre=1:40
+Tournée 10 | taille=22 | petite | fenêtre=1:40
+Tournée 11 | taille=19 | petite | fenêtre=1:40
+Tournée 12 | taille=24 | petite | fenêtre=1:40
+Tournée 13 | taille=22 | petite | fenêtre=1:40
+Tournée 14 | taille=24 | petite | fenêtre=1:40
+Tournée 15 | taille=18 | petite | fenêtre=1:40
+Tournée 16 | taille=19 | petite | fenêtre=1:40
+Tournée 17 | taille=18 | petite | fenêtre=1:40
+Tournée 18 | taille=19 | petite | fenêtre=1:40
+Tournée 19 | taille=22 | petite | fenêtre=1:40
+Tournée 20 | taille=20 | petite | fenêtre=1:40
+Tournée 21 | taille=20 | petite | fenêtre=1:40
+Tournée 22 | taille=15 | petite | fenêtre=1:40
+Tournée 23 | taille=24 | petite | fenêtre=1:40
+Tournée 24 | taille=18 | petite | fenêtre=1:40
+Tournée 25 | taille=23 | petite | fenêtre=1:40
+Tournée 26 | taille=25 | petite | fenêtre=1:40
+Tournée 27 | taille=21 | petite | fenêtre=1:40
+Tournée 28 | taille=20 | petite | fenêtre=1:40
+Tournée 29 | taille=20 | petite | fenêtre=1:40
+Tournée 30 | taille=18 | petite | fenêtre=1:40
+Tournée 31 | taille=20 | petite | fenêtre=1:40
+Tournée 32 | taille=18 | petite | fenêtre=1:40
+Tournée 33 | taille=14 | petite | fenêtre=1:40
+Tournée 34 | taille=23 | petite | fenêtre=1:40
+Tournée 35 | taille=23 | petite | fenêtre=1:40
+Tournée 36 | taille=23 | petite | fenêtre=1:40
+Tournée 37 | taille=23 | petite | fenêtre=1:40
+Tournée 38 | taille=16 | petite | fenêtre=1:40
+Tournée 39 | taille=24 | petite | fenêtre=1:40
+Tournée 40 | taille=21 | petite | fenêtre=1:40
+Tournée 41 | taille=24 | petite | fenêtre=1:40
+Tournée 42 | taille=21 | petite | fenêtre=1:40
+Tournée 43 | taille=19 | petite | fenêtre=1:40
+Tournée 44 | taille=24 | petite | fenêtre=1:40
+Tournée 45 | taille=18 | petite | fenêtre=1:40
+Tournée 46 | taille=19 | petite | fenêtre=1:40
+Tournée 47 | taille=18 | petite | fenêtre=1:40
+Tournée 48 | taille=18 | petite | fenêtre=1:40
+Tournée 49 | taille=17 | petite | fenêtre=1:40
+Tournée 50 | taille=20 | petite | fenêtre=1:40
+Tournée 51 | taille=21 | petite | fenêtre=1:40
+Tournée 52 | taille=16 | petite | fenêtre=1:40
+Tournée 53 | taille=23 | petite | fenêtre=1:40
+Tournée 54 | taille=18 | petite | fenêtre=1:40
+Tournée 55 | taille=25 | petite | fenêtre=1:40
+Tournée 56 | taille=21 | petite | fenêtre=1:40
+Tournée 57 | taille=20 | petite | fenêtre=1:40
+Tournée 58 | taille=17 | petite | fenêtre=1:40
+Tournée 59 | taille=15 | petite | fenêtre=1:40
+Tournée 60 | taille=20 | petite | fenêtre=1:40
+Tournée 61 | taille=23 | petite | fenêtre=1:40
+Tournée 62 | taille=22 | petite | fenêtre=1:40
+Tournée 63 | taille=21 | petite | fenêtre=1:40
+Tournée 64 | taille=26 | petite | fenêtre=1:40
+Tournée 65 | taille=22 | petite | fenêtre=1:40
+Tournée 66 | taille=20 | petite | fenêtre=1:40
+Tournée 67 | taille=18 | petite | fenêtre=1:40
+Tournée 68 | taille=23 | petite | fenêtre=1:40
+Tournée 69 | taille=12 | petite | fenêtre=1:40
+Tournée 70 | taille=25 | petite | fenêtre=1:40
+Tournée 71 | taille=23 | petite | fenêtre=1:40
+Tournée 72 | taille=19 | petite | fenêtre=1:40
+Tournée 73 | taille=25 | petite | fenêtre=1:40
+Tournée 74 | taille=21 | petite | fenêtre=1:40
+Tournée 75 | taille=24 | petite | fenêtre=1:40
+Tournée 76 | taille=15 | petite | fenêtre=1:40
+Tournée 77 | taille=20 | petite | fenêtre=1:40
+Tournée 78 | taille=17 | petite | fenêtre=1:40
+Tournée 79 | taille=18 | petite | fenêtre=1:40
+Tournée 80 | taille=19 | petite | fenêtre=1:40
+Tournée 81 | taille=18 | petite | fenêtre=1:40
+Tournée 82 | taille=23 | petite | fenêtre=1:40
+Tournée 83 | taille=17 | petite | fenêtre=1:40
+Tournée 84 | taille=14 | petite | fenêtre=1:40
+Tournée 85 | taille=20 | petite | fenêtre=1:40
+Tournée 86 | taille=22 | petite | fenêtre=1:40
+Tournée 87 | taille=25 | petite | fenêtre=1:40
+Tournée 88 | taille=17 | petite | fenêtre=1:40
+Tournée 89 | taille=18 | petite | fenêtre=1:40
+Tournée 90 | taille=18 | petite | fenêtre=1:40
+Tournée 91 | taille=28 | petite | fenêtre=1:40
+Tournée 92 | taille=21 | petite | fenêtre=1:40
+Tournée 93 | taille=21 | petite | fenêtre=1:40
+Tournée 94 | taille=23 | petite | fenêtre=1:40
+Tournée 95 | taille=18 | petite | fenêtre=1:40
+Tournée 96 | taille=17 | petite | fenêtre=1:40
+Tournée 97 | taille=21 | petite | fenêtre=1:40
+Tournée 98 | taille=25 | petite | fenêtre=1:40
+Tournée 99 | taille=21 | petite | fenêtre=1:40
+Tournée 100 | taille=14 | petite | fenêtre=1:40
+
+[Fenêtrage] 345047 / 406200 variables éliminées
+[Fenêtrage] 61153 variables actives
+
+⏳ Résolution en cours...
+Set parameter MIPGap to value 0.0001
+Set parameter TimeLimit to value 300
+Gurobi Optimizer version 13.0.0 build v13.0.0rc1 (linux64 - "Ubuntu 24.04.2 LTS")
+
+CPU model: 11th Gen Intel(R) Core(TM) i7-11370H @ 3.30GHz, instruction set [SSE2|AVX|AVX2|AVX512]
+Thread count: 4 physical cores, 8 logical processors, using up to 8 threads
+
+Non-default parameters:
+TimeLimit  300
+
+Optimize a model with 8082 rows, 406280 columns and 723360 nonzeros (Min)
+Model fingerprint: 0x81c667ed
+Model has 40 linear objective coefficients
+Variable types: 80 continuous, 406200 integer (406200 binary)
+Coefficient statistics:
+  Matrix range     [1e+00, 4e+01]
+  Objective range  [3e-02, 3e-02]
+  Bounds range     [0e+00, 0e+00]
+  RHS range        [1e+00, 3e+02]
+Presolve removed 100 rows and 345047 columns
+Presolve time: 0.18s
+Presolved: 7982 rows, 61233 columns, 299796 nonzeros
+Variable types: 0 continuous, 61233 integer (61153 binary)
+Found heuristic solution: objective 260.4500000
+Performing another presolve...
+Presolve removed 100 rows and 8655 columns
+Presolve time: 1.12s
+Deterministic concurrent LP optimizer: primal and dual simplex
+Showing primal log only...
+
+
+Root simplex log...
+
+Iteration    Objective       Primal Inf.    Dual Inf.      Time
+   11462    1.1039631e+01   0.000000e+00   1.566964e+04      5s
+   13688    1.2647661e-13   0.000000e+00   0.000000e+00      6s
+Concurrent spin time: 0.00s
+
+Solved with primal simplex
+
+Root relaxation: objective 1.264766e-13, 13688 iterations, 4.23 seconds (2.03 work units)
+Total elapsed time = 6.01s (DegenMoves)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0    0.00000    0 1734  260.45000    0.00000   100%     -   10s
+H    0     0                     242.1500000    0.00000   100%     -   11s
+H    0     0                     121.7000000    0.00000   100%     -   12s
+H    0     0                     120.8000000    0.00000   100%     -   12s
+     0     0    0.00000    0 2345  120.80000    0.00000   100%     -   19s
+     0     0    0.00000    0 2290  120.80000    0.00000   100%     -   20s
+H    0     0                     101.0500000    0.00000   100%     -   21s
+H    0     0                     100.6500000    0.00000   100%     -   21s
+H    0     0                     100.5000000    0.00000   100%     -   21s
+H    0     0                     100.4000000    0.00000   100%     -   21s
+H    0     0                     100.3000000    0.00000   100%     -   21s
+H    0     0                      87.5500000    0.00000   100%     -   30s
+H    0     0                      87.2750000    0.00000   100%     -   30s
+H    0     0                      87.1500000    0.00000   100%     -   30s
+H    0     0                      81.0500000    0.00000   100%     -   30s
+H    0     0                      81.0000000    0.00000   100%     -   30s
+H    0     0                      80.9500000    0.00000   100%     -   30s
+     0     0    0.00000    0 2462   80.95000    0.00000   100%     -   41s
+H    0     0                      79.2500000    0.00000   100%     -   43s
+H    0     0                      76.4000000    0.00000   100%     -   43s
+H    0     0                      72.1250000    0.00000   100%     -   43s
+H    0     0                      71.2500000    0.00000   100%     -   43s
+H    0     0                      70.6000000    0.00000   100%     -   43s
+H    0     0                      70.1000000    0.00000   100%     -   43s
+H    0     0                      65.0000000    0.00000   100%     -   43s
+H    0     0                      64.8000000    0.00000   100%     -   43s
+H    0     0                      61.5000000    0.00000   100%     -   43s
+H    0     0                      61.4250000    0.00000   100%     -   43s
+H    0     0                      61.3500000    0.00000   100%     -   43s
+H    0     0                      60.4000000    0.00000   100%     -   43s
+H    0     0                      60.2500000    0.00000   100%     -   43s
+H    0     0                      60.0750000    0.00000   100%     -   43s
+H    0     0                      59.6500000    0.00000   100%     -   43s
+H    0     0                      58.7500000    0.00000   100%     -   43s
+H    0     0                      58.5500000    0.00000   100%     -   43s
+H    0     0                      58.5000000    0.00000   100%     -   43s
+H    0     0                      58.4000000    0.00000   100%     -   44s
+H    0     0                      58.2000000    0.00000   100%     -   44s
+H    0     0                      56.7000000    0.00000   100%     -   44s
+H    0     0                      55.8000000    0.00000   100%     -   44s
+H    0     0                      53.4500000    0.00000   100%     -   44s
+H    0     0                      53.4000000    0.00000   100%     -   44s
+H    0     0                      53.3500000    0.00000   100%     -   44s
+H    0     0                      53.2500000    0.00000   100%     -   44s
+H    0     0                      52.9000000    0.00000   100%     -   44s
+H    0     0                      51.0500000    0.00000   100%     -   44s
+H    0     0                      51.0000000    0.00000   100%     -   44s
+H    0     0                      50.8000000    0.00000   100%     -   44s
+H    0     0                      50.7500000    0.00000   100%     -   44s
+H    0     0                      50.6000000    0.00000   100%     -   44s
+     0     0    0.00000    0 2737   50.60000    0.00000   100%     -   48s
+     0     0    0.00000    0 1566   50.60000    0.00000   100%     -   54s
+H    0     0                      50.4000000    0.00000   100%     -   54s
+H    0     0                      50.2000000    0.00000   100%     -   54s
+H    0     0                      49.4000000    0.00000   100%     -   54s
+H    0     0                      48.9500000    0.00000   100%     -   55s
+H    0     0                      46.4000000    0.00000   100%     -   55s
+H    0     0                      40.2000000    0.00000   100%     -   55s
+H    0     0                      34.0000000    0.00000   100%     -   55s
+H    0     0                      33.9500000    0.00000   100%     -   56s
+H    0     0                      25.6000000    0.00000   100%     -   57s
+H    0     0                      25.5500000    0.00000   100%     -   57s
+H    0     0                      24.2000000    0.00000   100%     -   57s
+H    0     0                      24.1000000    0.00000   100%     -   57s
+     0     0    0.00000    0 2214   24.10000    0.00000   100%     -   61s
+H    0     0                      23.7000000    0.00000   100%     -   62s
+H    0     0                      23.3500000    0.00000   100%     -   62s
+H    0     0                      23.2500000    0.00000   100%     -   62s
+H    0     0                      22.9500000    0.00000   100%     -   62s
+H    0     0                      22.8000000    0.00000   100%     -   63s
+H    0     0                      20.7000000    0.00000   100%     -   66s
+     0     0    0.00000    0 2454   20.70000    0.00000   100%     -   67s
+H    0     0                      20.4000000    0.00000   100%     -   68s
+H    0     0                      20.3500000    0.00000   100%     -   68s
+H    0     0                      19.5000000    0.00000   100%     -   75s
+H    0     0                      19.4000000    0.00000   100%     -   75s
+H    0     0                      19.3500000    0.00000   100%     -   75s
+H    0     0                      18.6500000    0.00000   100%     -   75s
+H    0     0                      17.8500000    0.00000   100%     -   75s
+H    0     0                      17.6750000    0.00000   100%     -   75s
+H    0     0                      17.6500000    0.00000   100%     -   75s
+H    0     0                      17.6000000    0.00000   100%     -   75s
+H    0     0                      17.2000000    0.00000   100%     -   75s
+H    0     0                      17.1000000    0.00000   100%     -   75s
+H    0     0                      17.0500000    0.00000   100%     -   75s
+H    0     0                      16.9000000    0.00000   100%     -   75s
+H    0     0                      16.8500000    0.00000   100%     -   75s
+H    0     0                      16.8000000    0.00000   100%     -   75s
+     0     0    0.00000    0 2459   16.80000    0.00000   100%     -   75s
+     0     0    0.00000    0 2459   16.80000    0.00000   100%     -   75s
+     0     0    0.00000    0 1032   16.80000    0.00000   100%     -   84s
+H    0     0                      16.6500000    0.00000   100%     -   88s
+H    0     0                      16.5500000    0.00000   100%     -   88s
+H    0     0                      14.2000000    0.00000   100%     -   88s
+H    0     0                      13.6000000    0.00000   100%     -   88s
+H    0     0                      13.4000000    0.00000   100%     -   88s
+H    0     0                      11.9500000    0.00000   100%     -   88s
+H    0     0                      11.7000000    0.00000   100%     -   88s
+H    0     0                      11.4500000    0.00000   100%     -   88s
+     0     0    0.00000    0 1445   11.45000    0.00000   100%     -   88s
+H    0     0                       9.4500000    0.00000   100%     -   89s
+H    0     0                       9.0000000    0.00000   100%     -   89s
+H    0     0                       8.5000000    0.00000   100%     -   89s
+H    0     0                       7.9000000    0.00000   100%     -   89s
+H    0     0                       7.8500000    0.00000   100%     -   89s
+     0     0    0.00000    0 1419    7.85000    0.00000   100%     -   89s
+     0     0    0.00000    0 1419    7.85000    0.00000   100%     -   89s
+     0     0    0.00000    0  792    7.85000    0.00000   100%     -   97s
+H    0     0                       7.6000000    0.00000   100%     -   97s
+H    0     0                       7.5500000    0.00000   100%     -   98s
+H    0     0                       7.4000000    0.00000   100%     -   98s
+H    0     0                       7.0000000    0.00000   100%     -   98s
+H    0     0                       6.8000000    0.00000   100%     -   99s
+H    0     0                       6.7750000    0.00000   100%     -  100s
+H    0     0                       6.7500000    0.00000   100%     -  100s
+H    0     0                       6.6000000    0.00000   100%     -  100s
+H    0     0                       5.2000000    0.00000   100%     -  102s
+H    0     0                       5.1500000    0.00000   100%     -  102s
+H    0     0                       3.5500000    0.00000   100%     -  104s
+H    0     0                       3.5000000    0.00000   100%     -  109s
+     0     0    0.00000    0 1278    3.50000    0.00000   100%     -  109s
+H    0     0                       3.4500000    0.00000   100%     -  114s
+H    0     0                       3.4000000    0.00000   100%     -  114s
+H    0     0                       3.1000000    0.00000   100%     -  114s
+     0     0    0.00000    0 1240    3.10000    0.00000   100%     -  114s
+     0     0    0.00000    0  429    3.10000    0.00000   100%     -  121s
+H    0     0                       3.0000000    0.00000   100%     -  121s
+H    0     0                       2.7500000    0.00000   100%     -  123s
+H    0     0                       2.5500000    0.00000   100%     -  123s
+     0     0    0.00000    0  758    2.55000    0.00000   100%     -  124s
+     0     0    0.00000    0  850    2.55000    0.00000   100%     -  126s
+     0     0    0.00000    0  352    2.55000    0.00000   100%     -  132s
+H    0     0                       2.4000000    0.00000   100%     -  133s
+H    0     0                       2.3500000    0.00000   100%     -  133s
+     0     0    0.00000    0  519    2.35000    0.00000   100%     -  133s
+     0     0    0.00000    0  738    2.35000    0.00000   100%     -  136s
+     0     0    0.00000    0  314    2.35000    0.00000   100%     -  145s
+H    0     0                       2.1500000    0.00000   100%     -  147s
+H    0     0                       0.3000000    0.00000   100%     -  148s
+     0     0    0.00000    0  420    0.30000    0.00000   100%     -  149s
+H    0     0                       0.2000000    0.00000   100%     -  152s
+     0     0    0.00000    0  493    0.20000    0.00000   100%     -  152s
+     0     0    0.00000    0  291    0.20000    0.00000   100%     -  157s
+H    0     0                       0.1500000    0.00000   100%     -  157s
+H    0     0                       0.0000000    0.00000  0.00%     -  157s
+
+Cutting planes:
+  Gomory: 63
+  Cover: 592
+  Clique: 784
+  MIR: 369
+  Knapsack: 5
+  StrongCG: 244
+  GUB cover: 1521
+  Zero half: 116
+  RLT: 214
+  Relax-and-lift: 22
+  BQP: 2
+
+Explored 1 nodes (244903 simplex iterations) in 157.88 seconds (80.50 work units)
+Thread count was 8 (of 8 available processors)
+
+Solution count 10: 0 0.15 0.2 ... 3
+
+Optimal solution found (tolerance 1.00e-04)
+Best objective 0.000000000000e+00, best bound 0.000000000000e+00, gap 0.0000%
+
+User-callback calls 12063, time in user-callback 0.06 sec
+
+======================================================
+  SOLUTION OPTIMALE TROUVÉE
+======================================================
+MAD naïf     : 260.45
+MAD Optimisé : 0.0
+Amélioration : 100.0 %
+
+--- COMPARAISON DES CHARGES (20 bacs) ---
+Bac	| Naïf		| Optimisé	| Écart L*
+-------------------------------------------------------
+1	| 541.0	| 300.0	| -0.0
+2	| 635.0	| 300.0	| 0.0
+3	| 588.0	| 300.0	| -0.0
+4	| 463.0	| 300.0	| -0.0
+5	| 678.0	| 300.0	| -0.0
+6	| 495.0	| 300.0	| -0.0
+7	| 490.0	| 300.0	| -0.0
+8	| 745.0	| 300.0	| -0.0
+9	| 606.0	| 300.0	| -0.0
+10	| 527.0	| 300.0	| -0.0
+11	| 585.0	| 300.0	| -0.0
+12	| 656.0	| 300.0	| -0.0
+13	| 775.0	| 300.0	| -0.0
+14	| 626.0	| 300.0	| -0.0
+15	| 565.0	| 300.0	| -0.0
+16	| 527.0	| 300.0	| -0.0
+17	| 598.0	| 300.0	| -0.0
+18	| 507.0	| 300.0	| -0.0
+19	| 271.0	| 300.0	| -0.0
+20	| 302.0	| 300.0	| -0.0
+...	| ...		| ...		| ...
+
+=== CONTENU DES BACS — PASSE 2 (FINAL) ===
+Bac 1 | charge=300.0 | L*=300.0 | écart=0.0
+Bac 2 | charge=300.0 | L*=300.0 | écart=0.0
+Bac 3 | charge=300.0 | L*=300.0 | écart=0.0
+Bac 4 | charge=300.0 | L*=300.0 | écart=0.0
+Bac 5 | charge=300.0 | L*=300.0 | écart=0.0
+Bac 6 | charge=300.0 | L*=300.0 | écart=0.0
+Bac 7 | charge=300.0 | L*=300.0 | écart=0.0
+Bac 8 | charge=300.0 | L*=300.0 | écart=0.0
+Bac 9 | charge=300.0 | L*=300.0 | écart=0.0
+Bac 10 | charge=300.0 | L*=300.0 | écart=0.0
+Bac 11 | charge=300.0 | L*=300.0 | écart=0.0
+Bac 12 | charge=300.0 | L*=300.0 | écart=0.0
+Bac 13 | charge=300.0 | L*=300.0 | écart=0.0
+Bac 14 | charge=300.0 | L*=300.0 | écart=0.0
+Bac 15 | charge=300.0 | L*=300.0 | écart=0.0
+Bac 16 | charge=300.0 | L*=300.0 | écart=0.0
+Bac 17 | charge=300.0 | L*=300.0 | écart=0.0
+Bac 18 | charge=300.0 | L*=300.0 | écart=0.0
+Bac 19 | charge=300.0 | L*=300.0 | écart=0.0
+Bac 20 | charge=300.0 | L*=300.0 | écart=0.0
+Bac 21 | charge=300.0 | L*=300.0 | écart=0.0
+Bac 22 | charge=300.0 | L*=300.0 | écart=0.0
+Bac 23 | charge=300.0 | L*=300.0 | écart=0.0
+Bac 24 | charge=300.0 | L*=300.0 | écart=0.0
+Bac 25 | charge=300.0 | L*=300.0 | écart=0.0
+Bac 26 | charge=300.0 | L*=300.0 | écart=0.0
+Bac 27 | charge=300.0 | L*=300.0 | écart=0.0
+Bac 28 | charge=300.0 | L*=300.0 | écart=0.0
+Bac 29 | charge=300.0 | L*=300.0 | écart=0.0
+Bac 30 | charge=300.0 | L*=300.0 | écart=0.0
+Bac 31 | charge=300.0 | L*=300.0 | écart=0.0
+Bac 32 | charge=300.0 | L*=300.0 | écart=0.0
+Bac 33 | charge=300.0 | L*=300.0 | écart=0.0
+Bac 34 | charge=300.0 | L*=300.0 | écart=0.0
+Bac 35 | charge=300.0 | L*=300.0 | écart=0.0
+Bac 36 | charge=300.0 | L*=300.0 | écart=0.0
+Bac 37 | charge=300.0 | L*=300.0 | écart=0.0
+Bac 38 | charge=300.0 | L*=300.0 | écart=0.0
+Bac 39 | charge=300.0 | L*=300.0 | écart=0.0
+Bac 40 | charge=300.0 | L*=300.0 | écart=0.0

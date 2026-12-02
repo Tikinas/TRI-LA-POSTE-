@@ -1,0 +1,492 @@
+======================================================
+  PARAMÈTRES DE L'INSTANCE
+======================================================
+Sorties physiques (Bacs) : 40
+Tournées à traiter       : 400
+Capacité d'un bac        : 150
+Sessions optimales       : 10
+------------------------------------------------------
+Objets max (m_max)       : 27
+K_max                    : 400  (10 sessions × 40 bacs)
+Charge cible (L*)        : 1500.0
+MAD du Fichier           : 0.0
+======================================================
+Set parameter Username
+Academic license - for non-commercial use only - expires 2027-04-25
+Set parameter TimeLimit to value 300
+Set parameter MIPGap to value 0.0001
+
+=== FENÊTRAGE DES TOURNÉES ===
+Tournée 1 | taille=21 | petite | fenêtre=1:40
+Tournée 2 | taille=18 | petite | fenêtre=1:40
+Tournée 3 | taille=19 | petite | fenêtre=1:40
+Tournée 4 | taille=16 | petite | fenêtre=1:40
+Tournée 5 | taille=13 | petite | fenêtre=1:40
+Tournée 6 | taille=14 | petite | fenêtre=1:40
+Tournée 7 | taille=18 | petite | fenêtre=1:40
+Tournée 8 | taille=16 | petite | fenêtre=1:40
+Tournée 9 | taille=20 | petite | fenêtre=1:40
+Tournée 10 | taille=19 | petite | fenêtre=1:40
+Tournée 11 | taille=23 | petite | fenêtre=1:40
+Tournée 12 | taille=19 | petite | fenêtre=1:40
+Tournée 13 | taille=21 | petite | fenêtre=1:40
+Tournée 14 | taille=23 | petite | fenêtre=1:40
+Tournée 15 | taille=26 | petite | fenêtre=1:40
+Tournée 16 | taille=22 | petite | fenêtre=1:40
+Tournée 17 | taille=20 | petite | fenêtre=1:40
+Tournée 18 | taille=20 | petite | fenêtre=1:40
+Tournée 19 | taille=25 | petite | fenêtre=1:40
+Tournée 20 | taille=14 | petite | fenêtre=1:40
+Tournée 21 | taille=19 | petite | fenêtre=1:40
+Tournée 22 | taille=20 | petite | fenêtre=1:40
+Tournée 23 | taille=20 | petite | fenêtre=1:40
+Tournée 24 | taille=22 | petite | fenêtre=1:40
+Tournée 25 | taille=23 | petite | fenêtre=1:40
+Tournée 26 | taille=16 | petite | fenêtre=1:40
+Tournée 27 | taille=24 | petite | fenêtre=1:40
+Tournée 28 | taille=25 | petite | fenêtre=1:40
+Tournée 29 | taille=23 | petite | fenêtre=1:40
+Tournée 30 | taille=16 | petite | fenêtre=1:40
+Tournée 31 | taille=19 | petite | fenêtre=1:40
+Tournée 32 | taille=18 | petite | fenêtre=1:40
+Tournée 33 | taille=22 | petite | fenêtre=1:40
+Tournée 34 | taille=20 | petite | fenêtre=1:40
+Tournée 35 | taille=15 | petite | fenêtre=1:40
+Tournée 36 | taille=17 | petite | fenêtre=1:40
+Tournée 37 | taille=21 | petite | fenêtre=1:40
+Tournée 38 | taille=18 | petite | fenêtre=1:40
+Tournée 39 | taille=20 | petite | fenêtre=1:40
+Tournée 40 | taille=24 | petite | fenêtre=1:40
+Tournée 41 | taille=18 | petite | fenêtre=1:40
+Tournée 42 | taille=22 | petite | fenêtre=1:40
+Tournée 43 | taille=21 | petite | fenêtre=1:40
+Tournée 44 | taille=18 | petite | fenêtre=1:40
+Tournée 45 | taille=25 | petite | fenêtre=1:40
+Tournée 46 | taille=17 | petite | fenêtre=1:40
+Tournée 47 | taille=19 | petite | fenêtre=1:40
+Tournée 48 | taille=24 | petite | fenêtre=1:40
+Tournée 49 | taille=23 | petite | fenêtre=1:40
+Tournée 50 | taille=19 | petite | fenêtre=1:40
+Tournée 51 | taille=16 | petite | fenêtre=1:40
+Tournée 52 | taille=21 | petite | fenêtre=1:40
+Tournée 53 | taille=19 | petite | fenêtre=1:40
+Tournée 54 | taille=15 | petite | fenêtre=1:40
+Tournée 55 | taille=23 | petite | fenêtre=1:40
+Tournée 56 | taille=23 | petite | fenêtre=1:40
+Tournée 57 | taille=18 | petite | fenêtre=1:40
+Tournée 58 | taille=15 | petite | fenêtre=1:40
+Tournée 59 | taille=22 | petite | fenêtre=1:40
+Tournée 60 | taille=17 | petite | fenêtre=1:40
+Tournée 61 | taille=21 | petite | fenêtre=1:40
+Tournée 62 | taille=22 | petite | fenêtre=1:40
+Tournée 63 | taille=20 | petite | fenêtre=1:40
+Tournée 64 | taille=19 | petite | fenêtre=1:40
+Tournée 65 | taille=22 | petite | fenêtre=1:40
+Tournée 66 | taille=16 | petite | fenêtre=1:40
+Tournée 67 | taille=21 | petite | fenêtre=1:40
+Tournée 68 | taille=14 | petite | fenêtre=1:40
+Tournée 69 | taille=16 | petite | fenêtre=1:40
+Tournée 70 | taille=18 | petite | fenêtre=1:40
+Tournée 71 | taille=20 | petite | fenêtre=1:40
+Tournée 72 | taille=22 | petite | fenêtre=1:40
+Tournée 73 | taille=24 | petite | fenêtre=1:40
+Tournée 74 | taille=16 | petite | fenêtre=1:40
+Tournée 75 | taille=22 | petite | fenêtre=1:40
+Tournée 76 | taille=21 | petite | fenêtre=1:40
+Tournée 77 | taille=20 | petite | fenêtre=1:40
+Tournée 78 | taille=21 | petite | fenêtre=1:40
+Tournée 79 | taille=21 | petite | fenêtre=1:40
+Tournée 80 | taille=15 | petite | fenêtre=1:40
+Tournée 81 | taille=23 | petite | fenêtre=1:40
+Tournée 82 | taille=19 | petite | fenêtre=1:40
+Tournée 83 | taille=20 | petite | fenêtre=1:40
+Tournée 84 | taille=20 | petite | fenêtre=1:40
+Tournée 85 | taille=18 | petite | fenêtre=1:40
+Tournée 86 | taille=25 | petite | fenêtre=1:40
+Tournée 87 | taille=22 | petite | fenêtre=1:40
+Tournée 88 | taille=19 | petite | fenêtre=1:40
+Tournée 89 | taille=19 | petite | fenêtre=1:40
+Tournée 90 | taille=21 | petite | fenêtre=1:40
+Tournée 91 | taille=25 | petite | fenêtre=1:40
+Tournée 92 | taille=16 | petite | fenêtre=1:40
+Tournée 93 | taille=16 | petite | fenêtre=1:40
+Tournée 94 | taille=25 | petite | fenêtre=1:40
+Tournée 95 | taille=19 | petite | fenêtre=1:40
+Tournée 96 | taille=17 | petite | fenêtre=1:40
+Tournée 97 | taille=20 | petite | fenêtre=1:40
+Tournée 98 | taille=17 | petite | fenêtre=1:40
+Tournée 99 | taille=17 | petite | fenêtre=1:40
+Tournée 100 | taille=25 | petite | fenêtre=1:40
+Tournée 101 | taille=14 | petite | fenêtre=1:40
+Tournée 102 | taille=21 | petite | fenêtre=1:40
+Tournée 103 | taille=15 | petite | fenêtre=1:40
+Tournée 104 | taille=15 | petite | fenêtre=1:40
+Tournée 105 | taille=22 | petite | fenêtre=1:40
+Tournée 106 | taille=27 | petite | fenêtre=1:40
+Tournée 107 | taille=15 | petite | fenêtre=1:40
+Tournée 108 | taille=21 | petite | fenêtre=1:40
+Tournée 109 | taille=21 | petite | fenêtre=1:40
+Tournée 110 | taille=22 | petite | fenêtre=1:40
+Tournée 111 | taille=22 | petite | fenêtre=1:40
+Tournée 112 | taille=18 | petite | fenêtre=1:40
+Tournée 113 | taille=22 | petite | fenêtre=1:40
+Tournée 114 | taille=14 | petite | fenêtre=1:40
+Tournée 115 | taille=23 | petite | fenêtre=1:40
+Tournée 116 | taille=24 | petite | fenêtre=1:40
+Tournée 117 | taille=16 | petite | fenêtre=1:40
+Tournée 118 | taille=18 | petite | fenêtre=1:40
+Tournée 119 | taille=18 | petite | fenêtre=1:40
+Tournée 120 | taille=26 | petite | fenêtre=1:40
+Tournée 121 | taille=18 | petite | fenêtre=1:40
+Tournée 122 | taille=19 | petite | fenêtre=1:40
+Tournée 123 | taille=23 | petite | fenêtre=1:40
+Tournée 124 | taille=26 | petite | fenêtre=1:40
+Tournée 125 | taille=21 | petite | fenêtre=1:40
+Tournée 126 | taille=23 | petite | fenêtre=1:40
+Tournée 127 | taille=16 | petite | fenêtre=1:40
+Tournée 128 | taille=19 | petite | fenêtre=1:40
+Tournée 129 | taille=22 | petite | fenêtre=1:40
+Tournée 130 | taille=21 | petite | fenêtre=1:40
+Tournée 131 | taille=20 | petite | fenêtre=1:40
+Tournée 132 | taille=21 | petite | fenêtre=1:40
+Tournée 133 | taille=18 | petite | fenêtre=1:40
+Tournée 134 | taille=21 | petite | fenêtre=1:40
+Tournée 135 | taille=17 | petite | fenêtre=1:40
+Tournée 136 | taille=23 | petite | fenêtre=1:40
+Tournée 137 | taille=22 | petite | fenêtre=1:40
+Tournée 138 | taille=22 | petite | fenêtre=1:40
+Tournée 139 | taille=21 | petite | fenêtre=1:40
+Tournée 140 | taille=22 | petite | fenêtre=1:40
+Tournée 141 | taille=18 | petite | fenêtre=1:40
+Tournée 142 | taille=20 | petite | fenêtre=1:40
+Tournée 143 | taille=18 | petite | fenêtre=1:40
+Tournée 144 | taille=19 | petite | fenêtre=1:40
+Tournée 145 | taille=18 | petite | fenêtre=1:40
+Tournée 146 | taille=17 | petite | fenêtre=1:40
+Tournée 147 | taille=16 | petite | fenêtre=1:40
+Tournée 148 | taille=22 | petite | fenêtre=1:40
+Tournée 149 | taille=19 | petite | fenêtre=1:40
+Tournée 150 | taille=19 | petite | fenêtre=1:40
+Tournée 151 | taille=22 | petite | fenêtre=1:40
+Tournée 152 | taille=20 | petite | fenêtre=1:40
+Tournée 153 | taille=19 | petite | fenêtre=1:40
+Tournée 154 | taille=17 | petite | fenêtre=1:40
+Tournée 155 | taille=16 | petite | fenêtre=1:40
+Tournée 156 | taille=21 | petite | fenêtre=1:40
+Tournée 157 | taille=18 | petite | fenêtre=1:40
+Tournée 158 | taille=15 | petite | fenêtre=1:40
+Tournée 159 | taille=17 | petite | fenêtre=1:40
+Tournée 160 | taille=21 | petite | fenêtre=1:40
+Tournée 161 | taille=25 | petite | fenêtre=1:40
+Tournée 162 | taille=18 | petite | fenêtre=1:40
+Tournée 163 | taille=24 | petite | fenêtre=1:40
+Tournée 164 | taille=23 | petite | fenêtre=1:40
+Tournée 165 | taille=19 | petite | fenêtre=1:40
+Tournée 166 | taille=20 | petite | fenêtre=1:40
+Tournée 167 | taille=21 | petite | fenêtre=1:40
+Tournée 168 | taille=24 | petite | fenêtre=1:40
+Tournée 169 | taille=16 | petite | fenêtre=1:40
+Tournée 170 | taille=24 | petite | fenêtre=1:40
+Tournée 171 | taille=20 | petite | fenêtre=1:40
+Tournée 172 | taille=26 | petite | fenêtre=1:40
+Tournée 173 | taille=23 | petite | fenêtre=1:40
+Tournée 174 | taille=21 | petite | fenêtre=1:40
+Tournée 175 | taille=19 | petite | fenêtre=1:40
+Tournée 176 | taille=14 | petite | fenêtre=1:40
+Tournée 177 | taille=22 | petite | fenêtre=1:40
+Tournée 178 | taille=19 | petite | fenêtre=1:40
+Tournée 179 | taille=23 | petite | fenêtre=1:40
+Tournée 180 | taille=17 | petite | fenêtre=1:40
+Tournée 181 | taille=21 | petite | fenêtre=1:40
+Tournée 182 | taille=20 | petite | fenêtre=1:40
+Tournée 183 | taille=20 | petite | fenêtre=1:40
+Tournée 184 | taille=19 | petite | fenêtre=1:40
+Tournée 185 | taille=20 | petite | fenêtre=1:40
+Tournée 186 | taille=18 | petite | fenêtre=1:40
+Tournée 187 | taille=26 | petite | fenêtre=1:40
+Tournée 188 | taille=23 | petite | fenêtre=1:40
+Tournée 189 | taille=18 | petite | fenêtre=1:40
+Tournée 190 | taille=17 | petite | fenêtre=1:40
+Tournée 191 | taille=16 | petite | fenêtre=1:40
+Tournée 192 | taille=21 | petite | fenêtre=1:40
+Tournée 193 | taille=23 | petite | fenêtre=1:40
+Tournée 194 | taille=26 | petite | fenêtre=1:40
+Tournée 195 | taille=17 | petite | fenêtre=1:40
+Tournée 196 | taille=21 | petite | fenêtre=1:40
+Tournée 197 | taille=19 | petite | fenêtre=1:40
+Tournée 198 | taille=19 | petite | fenêtre=1:40
+Tournée 199 | taille=21 | petite | fenêtre=1:40
+Tournée 200 | taille=19 | petite | fenêtre=1:40
+Tournée 201 | taille=14 | petite | fenêtre=1:40
+Tournée 202 | taille=19 | petite | fenêtre=1:40
+Tournée 203 | taille=13 | petite | fenêtre=1:40
+Tournée 204 | taille=23 | petite | fenêtre=1:40
+Tournée 205 | taille=17 | petite | fenêtre=1:40
+Tournée 206 | taille=17 | petite | fenêtre=1:40
+Tournée 207 | taille=17 | petite | fenêtre=1:40
+Tournée 208 | taille=21 | petite | fenêtre=1:40
+Tournée 209 | taille=20 | petite | fenêtre=1:40
+Tournée 210 | taille=16 | petite | fenêtre=1:40
+Tournée 211 | taille=13 | petite | fenêtre=1:40
+Tournée 212 | taille=21 | petite | fenêtre=1:40
+Tournée 213 | taille=23 | petite | fenêtre=1:40
+Tournée 214 | taille=21 | petite | fenêtre=1:40
+Tournée 215 | taille=21 | petite | fenêtre=1:40
+Tournée 216 | taille=17 | petite | fenêtre=1:40
+Tournée 217 | taille=21 | petite | fenêtre=1:40
+Tournée 218 | taille=17 | petite | fenêtre=1:40
+Tournée 219 | taille=21 | petite | fenêtre=1:40
+Tournée 220 | taille=14 | petite | fenêtre=1:40
+Tournée 221 | taille=21 | petite | fenêtre=1:40
+Tournée 222 | taille=20 | petite | fenêtre=1:40
+Tournée 223 | taille=14 | petite | fenêtre=1:40
+Tournée 224 | taille=26 | petite | fenêtre=1:40
+Tournée 225 | taille=17 | petite | fenêtre=1:40
+Tournée 226 | taille=19 | petite | fenêtre=1:40
+Tournée 227 | taille=24 | petite | fenêtre=1:40
+Tournée 228 | taille=19 | petite | fenêtre=1:40
+Tournée 229 | taille=17 | petite | fenêtre=1:40
+Tournée 230 | taille=18 | petite | fenêtre=1:40
+Tournée 231 | taille=22 | petite | fenêtre=1:40
+Tournée 232 | taille=21 | petite | fenêtre=1:40
+Tournée 233 | taille=18 | petite | fenêtre=1:40
+Tournée 234 | taille=21 | petite | fenêtre=1:40
+Tournée 235 | taille=18 | petite | fenêtre=1:40
+Tournée 236 | taille=20 | petite | fenêtre=1:40
+Tournée 237 | taille=24 | petite | fenêtre=1:40
+Tournée 238 | taille=24 | petite | fenêtre=1:40
+Tournée 239 | taille=22 | petite | fenêtre=1:40
+Tournée 240 | taille=18 | petite | fenêtre=1:40
+Tournée 241 | taille=14 | petite | fenêtre=1:40
+Tournée 242 | taille=21 | petite | fenêtre=1:40
+Tournée 243 | taille=21 | petite | fenêtre=1:40
+Tournée 244 | taille=23 | petite | fenêtre=1:40
+Tournée 245 | taille=22 | petite | fenêtre=1:40
+Tournée 246 | taille=21 | petite | fenêtre=1:40
+Tournée 247 | taille=19 | petite | fenêtre=1:40
+Tournée 248 | taille=17 | petite | fenêtre=1:40
+Tournée 249 | taille=19 | petite | fenêtre=1:40
+Tournée 250 | taille=17 | petite | fenêtre=1:40
+Tournée 251 | taille=22 | petite | fenêtre=1:40
+Tournée 252 | taille=23 | petite | fenêtre=1:40
+Tournée 253 | taille=24 | petite | fenêtre=1:40
+Tournée 254 | taille=25 | petite | fenêtre=1:40
+Tournée 255 | taille=19 | petite | fenêtre=1:40
+Tournée 256 | taille=25 | petite | fenêtre=1:40
+Tournée 257 | taille=19 | petite | fenêtre=1:40
+Tournée 258 | taille=13 | petite | fenêtre=1:40
+Tournée 259 | taille=25 | petite | fenêtre=1:40
+Tournée 260 | taille=21 | petite | fenêtre=1:40
+Tournée 261 | taille=17 | petite | fenêtre=1:40
+Tournée 262 | taille=14 | petite | fenêtre=1:40
+Tournée 263 | taille=18 | petite | fenêtre=1:40
+Tournée 264 | taille=20 | petite | fenêtre=1:40
+Tournée 265 | taille=23 | petite | fenêtre=1:40
+Tournée 266 | taille=19 | petite | fenêtre=1:40
+Tournée 267 | taille=22 | petite | fenêtre=1:40
+Tournée 268 | taille=21 | petite | fenêtre=1:40
+Tournée 269 | taille=22 | petite | fenêtre=1:40
+Tournée 270 | taille=20 | petite | fenêtre=1:40
+Tournée 271 | taille=22 | petite | fenêtre=1:40
+Tournée 272 | taille=20 | petite | fenêtre=1:40
+Tournée 273 | taille=21 | petite | fenêtre=1:40
+Tournée 274 | taille=18 | petite | fenêtre=1:40
+Tournée 275 | taille=21 | petite | fenêtre=1:40
+Tournée 276 | taille=20 | petite | fenêtre=1:40
+Tournée 277 | taille=19 | petite | fenêtre=1:40
+Tournée 278 | taille=14 | petite | fenêtre=1:40
+Tournée 279 | taille=20 | petite | fenêtre=1:40
+Tournée 280 | taille=19 | petite | fenêtre=1:40
+Tournée 281 | taille=21 | petite | fenêtre=1:40
+Tournée 282 | taille=20 | petite | fenêtre=1:40
+Tournée 283 | taille=12 | petite | fenêtre=1:40
+Tournée 284 | taille=24 | petite | fenêtre=1:40
+Tournée 285 | taille=18 | petite | fenêtre=1:40
+Tournée 286 | taille=20 | petite | fenêtre=1:40
+Tournée 287 | taille=16 | petite | fenêtre=1:40
+Tournée 288 | taille=26 | petite | fenêtre=1:40
+Tournée 289 | taille=18 | petite | fenêtre=1:40
+Tournée 290 | taille=25 | petite | fenêtre=1:40
+Tournée 291 | taille=16 | petite | fenêtre=1:40
+Tournée 292 | taille=20 | petite | fenêtre=1:40
+Tournée 293 | taille=24 | petite | fenêtre=1:40
+Tournée 294 | taille=21 | petite | fenêtre=1:40
+Tournée 295 | taille=18 | petite | fenêtre=1:40
+Tournée 296 | taille=22 | petite | fenêtre=1:40
+Tournée 297 | taille=18 | petite | fenêtre=1:40
+Tournée 298 | taille=19 | petite | fenêtre=1:40
+Tournée 299 | taille=19 | petite | fenêtre=1:40
+Tournée 300 | taille=21 | petite | fenêtre=1:40
+Tournée 301 | taille=19 | petite | fenêtre=1:40
+Tournée 302 | taille=20 | petite | fenêtre=1:40
+Tournée 303 | taille=22 | petite | fenêtre=1:40
+Tournée 304 | taille=15 | petite | fenêtre=1:40
+Tournée 305 | taille=19 | petite | fenêtre=1:40
+Tournée 306 | taille=27 | petite | fenêtre=1:40
+Tournée 307 | taille=14 | petite | fenêtre=1:40
+Tournée 308 | taille=20 | petite | fenêtre=1:40
+Tournée 309 | taille=22 | petite | fenêtre=1:40
+Tournée 310 | taille=17 | petite | fenêtre=1:40
+Tournée 311 | taille=22 | petite | fenêtre=1:40
+Tournée 312 | taille=19 | petite | fenêtre=1:40
+Tournée 313 | taille=20 | petite | fenêtre=1:40
+Tournée 314 | taille=17 | petite | fenêtre=1:40
+Tournée 315 | taille=23 | petite | fenêtre=1:40
+Tournée 316 | taille=17 | petite | fenêtre=1:40
+Tournée 317 | taille=19 | petite | fenêtre=1:40
+Tournée 318 | taille=18 | petite | fenêtre=1:40
+Tournée 319 | taille=22 | petite | fenêtre=1:40
+Tournée 320 | taille=25 | petite | fenêtre=1:40
+Tournée 321 | taille=20 | petite | fenêtre=1:40
+Tournée 322 | taille=20 | petite | fenêtre=1:40
+Tournée 323 | taille=23 | petite | fenêtre=1:40
+Tournée 324 | taille=24 | petite | fenêtre=1:40
+Tournée 325 | taille=20 | petite | fenêtre=1:40
+Tournée 326 | taille=27 | petite | fenêtre=1:40
+Tournée 327 | taille=21 | petite | fenêtre=1:40
+Tournée 328 | taille=16 | petite | fenêtre=1:40
+Tournée 329 | taille=18 | petite | fenêtre=1:40
+Tournée 330 | taille=18 | petite | fenêtre=1:40
+Tournée 331 | taille=17 | petite | fenêtre=1:40
+Tournée 332 | taille=17 | petite | fenêtre=1:40
+Tournée 333 | taille=19 | petite | fenêtre=1:40
+Tournée 334 | taille=19 | petite | fenêtre=1:40
+Tournée 335 | taille=23 | petite | fenêtre=1:40
+Tournée 336 | taille=21 | petite | fenêtre=1:40
+Tournée 337 | taille=24 | petite | fenêtre=1:40
+Tournée 338 | taille=18 | petite | fenêtre=1:40
+Tournée 339 | taille=21 | petite | fenêtre=1:40
+Tournée 340 | taille=21 | petite | fenêtre=1:40
+Tournée 341 | taille=21 | petite | fenêtre=1:40
+Tournée 342 | taille=18 | petite | fenêtre=1:40
+Tournée 343 | taille=17 | petite | fenêtre=1:40
+Tournée 344 | taille=19 | petite | fenêtre=1:40
+Tournée 345 | taille=19 | petite | fenêtre=1:40
+Tournée 346 | taille=22 | petite | fenêtre=1:40
+Tournée 347 | taille=27 | petite | fenêtre=1:40
+Tournée 348 | taille=20 | petite | fenêtre=1:40
+Tournée 349 | taille=23 | petite | fenêtre=1:40
+Tournée 350 | taille=18 | petite | fenêtre=1:40
+Tournée 351 | taille=21 | petite | fenêtre=1:40
+Tournée 352 | taille=19 | petite | fenêtre=1:40
+Tournée 353 | taille=18 | petite | fenêtre=1:40
+Tournée 354 | taille=17 | petite | fenêtre=1:40
+Tournée 355 | taille=18 | petite | fenêtre=1:40
+Tournée 356 | taille=19 | petite | fenêtre=1:40
+Tournée 357 | taille=22 | petite | fenêtre=1:40
+Tournée 358 | taille=22 | petite | fenêtre=1:40
+Tournée 359 | taille=21 | petite | fenêtre=1:40
+Tournée 360 | taille=22 | petite | fenêtre=1:40
+Tournée 361 | taille=26 | petite | fenêtre=1:40
+Tournée 362 | taille=26 | petite | fenêtre=1:40
+Tournée 363 | taille=20 | petite | fenêtre=1:40
+Tournée 364 | taille=24 | petite | fenêtre=1:40
+Tournée 365 | taille=19 | petite | fenêtre=1:40
+Tournée 366 | taille=26 | petite | fenêtre=1:40
+Tournée 367 | taille=20 | petite | fenêtre=1:40
+Tournée 368 | taille=21 | petite | fenêtre=1:40
+Tournée 369 | taille=18 | petite | fenêtre=1:40
+Tournée 370 | taille=20 | petite | fenêtre=1:40
+Tournée 371 | taille=19 | petite | fenêtre=1:40
+Tournée 372 | taille=18 | petite | fenêtre=1:40
+Tournée 373 | taille=21 | petite | fenêtre=1:40
+Tournée 374 | taille=23 | petite | fenêtre=1:40
+Tournée 375 | taille=26 | petite | fenêtre=1:40
+Tournée 376 | taille=20 | petite | fenêtre=1:40
+Tournée 377 | taille=24 | petite | fenêtre=1:40
+Tournée 378 | taille=20 | petite | fenêtre=1:40
+Tournée 379 | taille=18 | petite | fenêtre=1:40
+Tournée 380 | taille=21 | petite | fenêtre=1:40
+Tournée 381 | taille=23 | petite | fenêtre=1:40
+Tournée 382 | taille=17 | petite | fenêtre=1:40
+Tournée 383 | taille=21 | petite | fenêtre=1:40
+Tournée 384 | taille=20 | petite | fenêtre=1:40
+Tournée 385 | taille=21 | petite | fenêtre=1:40
+Tournée 386 | taille=15 | petite | fenêtre=1:40
+Tournée 387 | taille=25 | petite | fenêtre=1:40
+Tournée 388 | taille=24 | petite | fenêtre=1:40
+Tournée 389 | taille=18 | petite | fenêtre=1:40
+Tournée 390 | taille=18 | petite | fenêtre=1:40
+Tournée 391 | taille=27 | petite | fenêtre=1:40
+Tournée 392 | taille=18 | petite | fenêtre=1:40
+Tournée 393 | taille=20 | petite | fenêtre=1:40
+Tournée 394 | taille=22 | petite | fenêtre=1:40
+Tournée 395 | taille=22 | petite | fenêtre=1:40
+Tournée 396 | taille=19 | petite | fenêtre=1:40
+Tournée 397 | taille=21 | petite | fenêtre=1:40
+Tournée 398 | taille=23 | petite | fenêtre=1:40
+Tournée 399 | taille=18 | petite | fenêtre=1:40
+Tournée 400 | taille=23 | petite | fenêtre=1:40
+
+[Fenêtrage] 2957814 / 3200000 variables éliminées
+[Fenêtrage] 242186 variables actives
+
+[Warm start] Initialisation depuis la solution de référence...
+[Warm start] 8000 variables initialisées
+
+⏳ Résolution en cours...
+Set parameter MIPGap to value 0.0001
+Set parameter TimeLimit to value 300
+Gurobi Optimizer version 13.0.0 build v13.0.0rc1 (linux64 - "Ubuntu 24.04.2 LTS")
+
+CPU model: 11th Gen Intel(R) Core(TM) i7-11370H @ 3.30GHz, instruction set [SSE2|AVX|AVX2|AVX512]
+Thread count: 4 physical cores, 8 logical processors, using up to 8 threads
+
+Non-default parameters:
+TimeLimit  300
+
+Optimize a model with 31720 rows, 3200080 columns and 4448200 nonzeros (Min)
+Model fingerprint: 0xb920ed92
+Model has 40 linear objective coefficients
+Variable types: 80 continuous, 3200000 integer (3200000 binary)
+Coefficient statistics:
+  Matrix range     [1e+00, 4e+01]
+  Objective range  [3e-02, 3e-02]
+  Bounds range     [0e+00, 0e+00]
+  RHS range        [1e+00, 2e+03]
+
+User MIP start produced solution with objective 0 (2.61s)
+Loaded user MIP start with objective 0
+Processed MIP start in 2.63 seconds (0.75 work units)
+
+
+Explored 0 nodes (0 simplex iterations) in 2.90 seconds (0.75 work units)
+Thread count was 1 (of 8 available processors)
+
+Solution count 1: 0 
+
+Optimal solution found (tolerance 1.00e-04)
+Best objective 0.000000000000e+00, best bound 0.000000000000e+00, gap 0.0000%
+
+User-callback calls 44, time in user-callback 0.00 sec
+
+======================================================
+  SOLUTION OPTIMALE TROUVÉE
+======================================================
+MAD du Fichier : 0.0  (solution de référence déjà parfaite)
+MAD Optimisé   : 0.0
+
+--- COMPARAISON DES CHARGES (20 bacs) ---
+Bac	| Fichier	| Optimisé	| Écart L*
+-------------------------------------------------------
+1	| 1500.0	| 1500.0	| 0.0
+2	| 1500.0	| 1500.0	| 0.0
+3	| 1500.0	| 1500.0	| 0.0
+4	| 1500.0	| 1500.0	| 0.0
+5	| 1500.0	| 1500.0	| 0.0
+6	| 1500.0	| 1500.0	| 0.0
+7	| 1500.0	| 1500.0	| 0.0
+8	| 1500.0	| 1500.0	| 0.0
+9	| 1500.0	| 1500.0	| 0.0
+10	| 1500.0	| 1500.0	| 0.0
+11	| 1500.0	| 1500.0	| 0.0
+12	| 1500.0	| 1500.0	| 0.0
+13	| 1500.0	| 1500.0	| 0.0
+14	| 1500.0	| 1500.0	| 0.0
+15	| 1500.0	| 1500.0	| 0.0
+16	| 1500.0	| 1500.0	| 0.0
+17	| 1500.0	| 1500.0	| 0.0
+18	| 1500.0	| 1500.0	| 0.0
+19	| 1500.0	| 1500.0	| 0.0
+20	| 1500.0	| 1500.0	| 0.0
+...	| ...		| ...		| ...

@@ -1,0 +1,152 @@
+======================================================
+  PARAMÈTRES DE L'INSTANCE
+======================================================
+Sorties physiques (Bacs) : 20
+Tournées à traiter       : 40
+Capacité d'un bac        : 75
+Sessions optimales       : 2
+------------------------------------------------------
+Objets max (m_max)       : 14
+K_max                    : 40  (2 sessions × 20 bacs)
+Charge cible (L*)        : 150.0
+MAD du Fichier           : 0.0
+======================================================
+Set parameter Username
+Academic license - for non-commercial use only - expires 2027-04-25
+Set parameter TimeLimit to value 300
+Set parameter MIPGap to value 0.0001
+
+=== FENÊTRAGE DES TOURNÉES ===
+Tournée 1 | taille=7 | petite | fenêtre=1:20
+Tournée 2 | taille=8 | petite | fenêtre=1:20
+Tournée 3 | taille=8 | petite | fenêtre=1:20
+Tournée 4 | taille=12 | petite | fenêtre=1:20
+Tournée 5 | taille=11 | petite | fenêtre=1:20
+Tournée 6 | taille=7 | petite | fenêtre=1:20
+Tournée 7 | taille=8 | petite | fenêtre=1:20
+Tournée 8 | taille=8 | petite | fenêtre=1:20
+Tournée 9 | taille=12 | petite | fenêtre=1:20
+Tournée 10 | taille=12 | petite | fenêtre=1:20
+Tournée 11 | taille=8 | petite | fenêtre=1:20
+Tournée 12 | taille=10 | petite | fenêtre=1:20
+Tournée 13 | taille=8 | petite | fenêtre=1:20
+Tournée 14 | taille=9 | petite | fenêtre=1:20
+Tournée 15 | taille=9 | petite | fenêtre=1:20
+Tournée 16 | taille=11 | petite | fenêtre=1:20
+Tournée 17 | taille=12 | petite | fenêtre=1:20
+Tournée 18 | taille=14 | petite | fenêtre=1:20
+Tournée 19 | taille=11 | petite | fenêtre=1:20
+Tournée 20 | taille=10 | petite | fenêtre=1:20
+Tournée 21 | taille=10 | petite | fenêtre=1:20
+Tournée 22 | taille=11 | petite | fenêtre=1:20
+Tournée 23 | taille=11 | petite | fenêtre=1:20
+Tournée 24 | taille=14 | petite | fenêtre=1:20
+Tournée 25 | taille=13 | petite | fenêtre=1:20
+Tournée 26 | taille=10 | petite | fenêtre=1:20
+Tournée 27 | taille=7 | petite | fenêtre=1:20
+Tournée 28 | taille=10 | petite | fenêtre=1:20
+Tournée 29 | taille=12 | petite | fenêtre=1:20
+Tournée 30 | taille=9 | petite | fenêtre=1:20
+Tournée 31 | taille=9 | petite | fenêtre=1:20
+Tournée 32 | taille=11 | petite | fenêtre=1:20
+Tournée 33 | taille=14 | petite | fenêtre=1:20
+Tournée 34 | taille=6 | petite | fenêtre=1:20
+Tournée 35 | taille=9 | petite | fenêtre=1:20
+Tournée 36 | taille=4 | petite | fenêtre=1:20
+Tournée 37 | taille=13 | petite | fenêtre=1:20
+Tournée 38 | taille=11 | petite | fenêtre=1:20
+Tournée 39 | taille=9 | petite | fenêtre=1:20
+Tournée 40 | taille=12 | petite | fenêtre=1:20
+
+[Fenêtrage] 9903 / 16000 variables éliminées
+[Fenêtrage] 6097 variables actives
+
+[Warm start] Initialisation depuis la solution de référence...
+[Warm start] 400 variables initialisées
+
+⏳ Résolution en cours...
+Set parameter MIPGap to value 0.0001
+Set parameter TimeLimit to value 300
+Gurobi Optimizer version 13.0.0 build v13.0.0rc1 (linux64 - "Ubuntu 24.04.2 LTS")
+
+CPU model: 11th Gen Intel(R) Core(TM) i7-11370H @ 3.30GHz, instruction set [SSE2|AVX|AVX2|AVX512]
+Thread count: 4 physical cores, 8 logical processors, using up to 8 threads
+
+Non-default parameters:
+TimeLimit  300
+
+Optimize a model with 1620 rows, 16040 columns and 46500 nonzeros (Min)
+Model fingerprint: 0x6da07ebd
+Model has 20 linear objective coefficients
+Variable types: 40 continuous, 16000 integer (16000 binary)
+Coefficient statistics:
+  Matrix range     [1e+00, 2e+01]
+  Objective range  [5e-02, 5e-02]
+  Bounds range     [0e+00, 0e+00]
+  RHS range        [1e+00, 2e+02]
+
+User MIP start produced solution with objective 0 (0.01s)
+Loaded user MIP start with objective 0
+
+
+Explored 0 nodes (0 simplex iterations) in 0.02 seconds (0.01 work units)
+Thread count was 1 (of 8 available processors)
+
+Solution count 1: 0 
+
+Optimal solution found (tolerance 1.00e-04)
+Best objective 0.000000000000e+00, best bound 0.000000000000e+00, gap 0.0000%
+
+User-callback calls 35, time in user-callback 0.00 sec
+
+======================================================
+  SOLUTION OPTIMALE TROUVÉE
+======================================================
+MAD du Fichier : 0.0  (solution de référence déjà parfaite)
+MAD Optimisé   : 0.0
+
+--- COMPARAISON DES CHARGES (20 bacs) ---
+Bac	| Fichier	| Optimisé	| Écart L*
+-------------------------------------------------------
+1	| 150.0	| 150.0	| 0.0
+2	| 150.0	| 150.0	| 0.0
+3	| 150.0	| 150.0	| 0.0
+4	| 150.0	| 150.0	| 0.0
+5	| 150.0	| 150.0	| 0.0
+6	| 150.0	| 150.0	| 0.0
+7	| 150.0	| 150.0	| 0.0
+8	| 150.0	| 150.0	| 0.0
+9	| 150.0	| 150.0	| 0.0
+10	| 150.0	| 150.0	| 0.0
+11	| 150.0	| 150.0	| 0.0
+12	| 150.0	| 150.0	| 0.0
+13	| 150.0	| 150.0	| 0.0
+14	| 150.0	| 150.0	| 0.0
+15	| 150.0	| 150.0	| 0.0
+16	| 150.0	| 150.0	| 0.0
+17	| 150.0	| 150.0	| 0.0
+18	| 150.0	| 150.0	| 0.0
+19	| 150.0	| 150.0	| 0.0
+20	| 150.0	| 150.0	| 0.0
+
+=== CONTENU DES BACS — PASSE 2 (FINAL) ===
+Bac 1 | charge=150.0 | L*=150.0 | écart=0.0
+Bac 2 | charge=150.0 | L*=150.0 | écart=0.0
+Bac 3 | charge=150.0 | L*=150.0 | écart=0.0
+Bac 4 | charge=150.0 | L*=150.0 | écart=0.0
+Bac 5 | charge=150.0 | L*=150.0 | écart=0.0
+Bac 6 | charge=150.0 | L*=150.0 | écart=0.0
+Bac 7 | charge=150.0 | L*=150.0 | écart=0.0
+Bac 8 | charge=150.0 | L*=150.0 | écart=0.0
+Bac 9 | charge=150.0 | L*=150.0 | écart=0.0
+Bac 10 | charge=150.0 | L*=150.0 | écart=0.0
+Bac 11 | charge=150.0 | L*=150.0 | écart=0.0
+Bac 12 | charge=150.0 | L*=150.0 | écart=0.0
+Bac 13 | charge=150.0 | L*=150.0 | écart=0.0
+Bac 14 | charge=150.0 | L*=150.0 | écart=0.0
+Bac 15 | charge=150.0 | L*=150.0 | écart=0.0
+Bac 16 | charge=150.0 | L*=150.0 | écart=0.0
+Bac 17 | charge=150.0 | L*=150.0 | écart=0.0
+Bac 18 | charge=150.0 | L*=150.0 | écart=0.0
+Bac 19 | charge=150.0 | L*=150.0 | écart=0.0
+Bac 20 | charge=150.0 | L*=150.0 | écart=0.0

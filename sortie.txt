@@ -1,0 +1,351 @@
+tikinas@Tikinas:/mnt/d/Projet TER la poste$ julia test.jl 
+==================================================
+  PARAMÈTRES DE L'INSTANCE LUE
+==================================================
+Sorties physiques (Bacs) : 20
+Tournées à traiter       : 20
+Objets max (m_max)       : 13
+Positions (K_max)        : 20
+Cycles (L_max)           : 1
+Charge cible (L*)        : 75.0
+==================================================
+
+[Optimisation] Fenêtrage appliqué : 748 variables éliminées !
+
+⏳ Résolution en cours...
+Running HiGHS 1.11.0 (git hash: 364c83a51e): Copyright (c) 2025 HiGHS under MIT licence terms
+MIP  has 840 rows; 4040 cols; 19300 nonzeros; 4000 integer variables (3252 binary)
+Coefficient ranges:
+  Matrix [1e+00, 2e+01]
+  Cost   [5e-02, 5e-02]
+  Bound  [1e+00, 1e+00]
+  RHS    [1e+00, 8e+01]
+Presolving model
+764 rows, 3292 cols, 15712 nonzeros  0s
+740 rows, 2494 cols, 11877 nonzeros  1s
+736 rows, 1784 cols, 9221 nonzeros  2s
+712 rows, 1439 cols, 6968 nonzeros  2s
+Objective function is integral with scale 20
+
+Solving MIP model with:
+   712 rows
+   1439 cols (1407 binary, 0 integer, 32 implied int., 0 continuous, 0 domain fixed)
+   6968 nonzeros
+
+Src: B => Branching; C => Central rounding; F => Feasibility pump; J => Feasibility jump;
+     H => Heuristic; L => Sub-MIP; P => Empty MIP; R => Randomized rounding; Z => ZI Round;
+     I => Shifting; S => Solve LP; T => Evaluate node; U => Unbounded; X => User solution;
+     z => Trivial zero; l => Trivial lower; u => Trivial upper; p => Trivial point
+
+        Nodes      |    B&B Tree     |            Objective Bounds              |  Dynamic Constraints |       Work
+Src  Proc. InQueue |  Leaves   Expl. | BestBound       BestSol              Gap |   Cuts   InLp Confl. | LpIters     Time
+
+         0       0         0   0.00%   13.5            inf                  inf        0      0      0         0     2.3s
+         0       0         0   0.00%   27.2            inf                  inf        0      0      3       709     2.3s
+ R       0       0         0   0.00%   27.2            31.7              14.20%      824     70      6       874     2.5s
+ L       0       0         0   0.00%   27.2            29.2               6.85%      952    134    579      3372     5.7s
+
+0.3% inactive integer columns, restarting
+Model after restart has 705 rows, 1426 cols (1394 bin., 0 int., 32 impl., 0 cont., 0 dom.fix.), and 6903 nonzeros
+
+         0       0         0   0.00%   27.2            29.2               6.85%       80      0      0      4196     5.8s
+         0       0         0   0.00%   27.2            29.2               6.85%       80     27      7      4357     5.8s
+ L       0       0         0   0.00%   27.2            27.7               1.81%      939    135      7      7467     8.6s
+ L       0       0         0   0.00%   27.2            27.2               0.00%      657     87      7      7887     9.3s
+         1       0         0 100.00%   27.2            27.2               0.00%      657     87      7      8999     9.3s
+
+Solving report
+  Status            Optimal
+  Primal bound      27.2
+  Dual bound        27.2
+  Gap               0% (tolerance: 0.01%)
+  P-D integral      0.662118711631
+  Solution status   feasible
+                    27.2 (objective)
+                    0 (bound viol.)
+                    0 (int. viol.)
+                    0 (row viol.)
+  Timing            9.28 (total)
+                    0.00 (presolve)
+                    0.00 (solve)
+                    0.00 (postsolve)
+  Max sub-MIP depth 3
+  Nodes             1
+  Repair LPs        0 (0 feasible; 0 iterations)
+  LP iterations     8999 (total)
+                    0 (strong br.)
+                    5887 (separation)
+                    2242 (heuristics)
+
+★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★
+  SOLUTION OPTIMALE TROUVÉE
+★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★
+Objectif (MAD) : 27.2
+
+--- CHARGES GLOBALES DES BACS ---
+Bac 1   : 75.0  (écart à L* : 0.0)
+Bac 2   : 123.0         (écart à L* : 48.0)
+Bac 3   : 118.0         (écart à L* : 43.0)
+Bac 4   : 131.0         (écart à L* : 56.0)
+Bac 5   : 134.0         (écart à L* : 59.0)
+Bac 6   : 92.0  (écart à L* : 17.0)
+Bac 7   : 108.0         (écart à L* : 33.0)
+Bac 8   : 78.0  (écart à L* : 3.0)
+Bac 9   : 80.0  (écart à L* : 5.0)
+Bac 10  : 75.0  (écart à L* : 0.0)
+Bac 11  : 75.0  (écart à L* : -0.0)
+Bac 12  : 76.0  (écart à L* : 1.0)
+Bac 13  : 78.0  (écart à L* : 3.0)
+Bac 14  : 78.0  (écart à L* : 3.0)
+Bac 15  : 75.0  (écart à L* : 0.0)
+Bac 16  : 76.0  (écart à L* : 1.0)
+Bac 17  : 8.0   (écart à L* : 67.0)
+Bac 18  : 10.0  (écart à L* : 65.0)
+Bac 19  : 5.0   (écart à L* : 70.0)
+Bac 20  : 5.0   (écart à L* : 70.0)
+
+==================================================
+  DÉTAIL DU TRI PAR TOURNÉE (FACTEUR)
+==================================================
+
+ TOURNÉE 1 (Total : 7 courriers)
+  ↳ Courrier O1         (Vol: 8.0)      -> Pos. Virtuelle 2      [Cycle 1 | Bac 2]
+  ↳ Courrier O2         (Vol: 6.0)      -> Pos. Virtuelle 3      [Cycle 1 | Bac 3]
+  ↳ Courrier O3         (Vol: 9.0)      -> Pos. Virtuelle 4      [Cycle 1 | Bac 4]
+  ↳ Courrier O4         (Vol: 8.0)      -> Pos. Virtuelle 9      [Cycle 1 | Bac 9]
+  ↳ Courrier O5         (Vol: 8.0)      -> Pos. Virtuelle 10     [Cycle 1 | Bac 10]
+  ↳ Courrier O6         (Vol: 5.0)      -> Pos. Virtuelle 11     [Cycle 1 | Bac 11]
+  ↳ Courrier O7         (Vol: 6.0)      -> Pos. Virtuelle 12     [Cycle 1 | Bac 12]
+
+ TOURNÉE 2 (Total : 13 courriers)
+  ↳ Courrier O1         (Vol: 5.0)      -> Pos. Virtuelle 1      [Cycle 1 | Bac 1]
+  ↳ Courrier O2         (Vol: 11.0)     -> Pos. Virtuelle 3      [Cycle 1 | Bac 3]
+  ↳ Courrier O3         (Vol: 7.0)      -> Pos. Virtuelle 4      [Cycle 1 | Bac 4]
+  ↳ Courrier O4         (Vol: 7.0)      -> Pos. Virtuelle 5      [Cycle 1 | Bac 5]
+  ↳ Courrier O5         (Vol: 8.0)      -> Pos. Virtuelle 6      [Cycle 1 | Bac 6]
+  ↳ Courrier O6         (Vol: 8.0)      -> Pos. Virtuelle 10     [Cycle 1 | Bac 10]
+  ↳ Courrier O7         (Vol: 10.0)     -> Pos. Virtuelle 12     [Cycle 1 | Bac 12]
+  ↳ Courrier O8         (Vol: 6.0)      -> Pos. Virtuelle 15     [Cycle 1 | Bac 15]
+  ↳ Courrier O9         (Vol: 8.0)      -> Pos. Virtuelle 16     [Cycle 1 | Bac 16]
+  ↳ Courrier O10        (Vol: 8.0)      -> Pos. Virtuelle 17     [Cycle 1 | Bac 17]
+  ↳ Courrier O11        (Vol: 10.0)     -> Pos. Virtuelle 18     [Cycle 1 | Bac 18]
+  ↳ Courrier O12        (Vol: 5.0)      -> Pos. Virtuelle 19     [Cycle 1 | Bac 19]
+  ↳ Courrier O13        (Vol: 5.0)      -> Pos. Virtuelle 20     [Cycle 1 | Bac 20]
+
+ TOURNÉE 3 (Total : 10 courriers)
+  ↳ Courrier O1         (Vol: 7.0)      -> Pos. Virtuelle 1      [Cycle 1 | Bac 1]
+  ↳ Courrier O2         (Vol: 4.0)      -> Pos. Virtuelle 2      [Cycle 1 | Bac 2]
+  ↳ Courrier O3         (Vol: 5.0)      -> Pos. Virtuelle 3      [Cycle 1 | Bac 3]
+  ↳ Courrier O4         (Vol: 7.0)      -> Pos. Virtuelle 4      [Cycle 1 | Bac 4]
+  ↳ Courrier O5         (Vol: 8.0)      -> Pos. Virtuelle 6      [Cycle 1 | Bac 6]
+  ↳ Courrier O6         (Vol: 8.0)      -> Pos. Virtuelle 7      [Cycle 1 | Bac 7]
+  ↳ Courrier O7         (Vol: 8.0)      -> Pos. Virtuelle 13     [Cycle 1 | Bac 13]
+  ↳ Courrier O8         (Vol: 8.0)      -> Pos. Virtuelle 14     [Cycle 1 | Bac 14]
+  ↳ Courrier O9         (Vol: 8.0)      -> Pos. Virtuelle 15     [Cycle 1 | Bac 15]
+  ↳ Courrier O10        (Vol: 8.0)      -> Pos. Virtuelle 16     [Cycle 1 | Bac 16]
+
+ TOURNÉE 4 (Total : 10 courriers)
+  ↳ Courrier O1         (Vol: 8.0)      -> Pos. Virtuelle 1      [Cycle 1 | Bac 1]
+  ↳ Courrier O2         (Vol: 6.0)      -> Pos. Virtuelle 2      [Cycle 1 | Bac 2]
+  ↳ Courrier O3         (Vol: 8.0)      -> Pos. Virtuelle 4      [Cycle 1 | Bac 4]
+  ↳ Courrier O4         (Vol: 8.0)      -> Pos. Virtuelle 5      [Cycle 1 | Bac 5]
+  ↳ Courrier O5         (Vol: 8.0)      -> Pos. Virtuelle 6      [Cycle 1 | Bac 6]
+  ↳ Courrier O6         (Vol: 5.0)      -> Pos. Virtuelle 7      [Cycle 1 | Bac 7]
+  ↳ Courrier O7         (Vol: 6.0)      -> Pos. Virtuelle 8      [Cycle 1 | Bac 8]
+  ↳ Courrier O8         (Vol: 8.0)      -> Pos. Virtuelle 11     [Cycle 1 | Bac 11]
+  ↳ Courrier O9         (Vol: 8.0)      -> Pos. Virtuelle 14     [Cycle 1 | Bac 14]
+  ↳ Courrier O10        (Vol: 6.0)      -> Pos. Virtuelle 15     [Cycle 1 | Bac 15]
+
+ TOURNÉE 5 (Total : 10 courriers)
+  ↳ Courrier O1         (Vol: 9.0)      -> Pos. Virtuelle 1      [Cycle 1 | Bac 1]
+  ↳ Courrier O2         (Vol: 7.0)      -> Pos. Virtuelle 3      [Cycle 1 | Bac 3]
+  ↳ Courrier O3         (Vol: 7.0)      -> Pos. Virtuelle 4      [Cycle 1 | Bac 4]
+  ↳ Courrier O4         (Vol: 9.0)      -> Pos. Virtuelle 5      [Cycle 1 | Bac 5]
+  ↳ Courrier O5         (Vol: 6.0)      -> Pos. Virtuelle 6      [Cycle 1 | Bac 6]
+  ↳ Courrier O6         (Vol: 10.0)     -> Pos. Virtuelle 7      [Cycle 1 | Bac 7]
+  ↳ Courrier O7         (Vol: 5.0)      -> Pos. Virtuelle 9      [Cycle 1 | Bac 9]
+  ↳ Courrier O8         (Vol: 8.0)      -> Pos. Virtuelle 11     [Cycle 1 | Bac 11]
+  ↳ Courrier O9         (Vol: 8.0)      -> Pos. Virtuelle 12     [Cycle 1 | Bac 12]
+  ↳ Courrier O10        (Vol: 8.0)      -> Pos. Virtuelle 14     [Cycle 1 | Bac 14]
+
+ TOURNÉE 6 (Total : 8 courriers)
+  ↳ Courrier O1         (Vol: 11.0)     -> Pos. Virtuelle 1      [Cycle 1 | Bac 1]
+  ↳ Courrier O2         (Vol: 6.0)      -> Pos. Virtuelle 4      [Cycle 1 | Bac 4]
+  ↳ Courrier O3         (Vol: 8.0)      -> Pos. Virtuelle 5      [Cycle 1 | Bac 5]
+  ↳ Courrier O4         (Vol: 8.0)      -> Pos. Virtuelle 9      [Cycle 1 | Bac 9]
+  ↳ Courrier O5         (Vol: 8.0)      -> Pos. Virtuelle 11     [Cycle 1 | Bac 11]
+  ↳ Courrier O6         (Vol: 8.0)      -> Pos. Virtuelle 12     [Cycle 1 | Bac 12]
+  ↳ Courrier O7         (Vol: 8.0)      -> Pos. Virtuelle 14     [Cycle 1 | Bac 14]
+  ↳ Courrier O8         (Vol: 8.0)      -> Pos. Virtuelle 15     [Cycle 1 | Bac 15]
+
+ TOURNÉE 7 (Total : 10 courriers)
+  ↳ Courrier O1         (Vol: 8.0)      -> Pos. Virtuelle 2      [Cycle 1 | Bac 2]
+  ↳ Courrier O2         (Vol: 4.0)      -> Pos. Virtuelle 3      [Cycle 1 | Bac 3]
+  ↳ Courrier O3         (Vol: 6.0)      -> Pos. Virtuelle 4      [Cycle 1 | Bac 4]
+  ↳ Courrier O4         (Vol: 8.0)      -> Pos. Virtuelle 5      [Cycle 1 | Bac 5]
+  ↳ Courrier O5         (Vol: 5.0)      -> Pos. Virtuelle 6      [Cycle 1 | Bac 6]
+  ↳ Courrier O6         (Vol: 10.0)     -> Pos. Virtuelle 7      [Cycle 1 | Bac 7]
+  ↳ Courrier O7         (Vol: 10.0)     -> Pos. Virtuelle 8      [Cycle 1 | Bac 8]
+  ↳ Courrier O8         (Vol: 5.0)      -> Pos. Virtuelle 10     [Cycle 1 | Bac 10]
+  ↳ Courrier O9         (Vol: 6.0)      -> Pos. Virtuelle 11     [Cycle 1 | Bac 11]
+  ↳ Courrier O10        (Vol: 8.0)      -> Pos. Virtuelle 16     [Cycle 1 | Bac 16]
+
+ TOURNÉE 8 (Total : 12 courriers)
+  ↳ Courrier O1         (Vol: 4.0)      -> Pos. Virtuelle 1      [Cycle 1 | Bac 1]
+  ↳ Courrier O2         (Vol: 7.0)      -> Pos. Virtuelle 2      [Cycle 1 | Bac 2]
+  ↳ Courrier O3         (Vol: 7.0)      -> Pos. Virtuelle 3      [Cycle 1 | Bac 3]
+  ↳ Courrier O4         (Vol: 8.0)      -> Pos. Virtuelle 4      [Cycle 1 | Bac 4]
+  ↳ Courrier O5         (Vol: 8.0)      -> Pos. Virtuelle 5      [Cycle 1 | Bac 5]
+  ↳ Courrier O6         (Vol: 8.0)      -> Pos. Virtuelle 7      [Cycle 1 | Bac 7]
+  ↳ Courrier O7         (Vol: 8.0)      -> Pos. Virtuelle 8      [Cycle 1 | Bac 8]
+  ↳ Courrier O8         (Vol: 8.0)      -> Pos. Virtuelle 9      [Cycle 1 | Bac 9]
+  ↳ Courrier O9         (Vol: 8.0)      -> Pos. Virtuelle 11     [Cycle 1 | Bac 11]
+  ↳ Courrier O10        (Vol: 8.0)      -> Pos. Virtuelle 14     [Cycle 1 | Bac 14]
+  ↳ Courrier O11        (Vol: 8.0)      -> Pos. Virtuelle 15     [Cycle 1 | Bac 15]
+  ↳ Courrier O12        (Vol: 8.0)      -> Pos. Virtuelle 16     [Cycle 1 | Bac 16]
+
+ TOURNÉE 9 (Total : 12 courriers)
+  ↳ Courrier O1         (Vol: 10.0)     -> Pos. Virtuelle 2      [Cycle 1 | Bac 2]
+  ↳ Courrier O2         (Vol: 7.0)      -> Pos. Virtuelle 3      [Cycle 1 | Bac 3]
+  ↳ Courrier O3         (Vol: 6.0)      -> Pos. Virtuelle 4      [Cycle 1 | Bac 4]
+  ↳ Courrier O4         (Vol: 10.0)     -> Pos. Virtuelle 5      [Cycle 1 | Bac 5]
+  ↳ Courrier O5         (Vol: 5.0)      -> Pos. Virtuelle 6      [Cycle 1 | Bac 6]
+  ↳ Courrier O6         (Vol: 7.0)      -> Pos. Virtuelle 7      [Cycle 1 | Bac 7]
+  ↳ Courrier O7         (Vol: 8.0)      -> Pos. Virtuelle 8      [Cycle 1 | Bac 8]
+  ↳ Courrier O8         (Vol: 8.0)      -> Pos. Virtuelle 9      [Cycle 1 | Bac 9]
+  ↳ Courrier O9         (Vol: 6.0)      -> Pos. Virtuelle 12     [Cycle 1 | Bac 12]
+  ↳ Courrier O10        (Vol: 8.0)      -> Pos. Virtuelle 13     [Cycle 1 | Bac 13]
+  ↳ Courrier O11        (Vol: 8.0)      -> Pos. Virtuelle 14     [Cycle 1 | Bac 14]
+  ↳ Courrier O12        (Vol: 8.0)      -> Pos. Virtuelle 16     [Cycle 1 | Bac 16]
+
+ TOURNÉE 10 (Total : 8 courriers)
+  ↳ Courrier O1         (Vol: 11.0)     -> Pos. Virtuelle 2      [Cycle 1 | Bac 2]
+  ↳ Courrier O2         (Vol: 10.0)     -> Pos. Virtuelle 3      [Cycle 1 | Bac 3]
+  ↳ Courrier O3         (Vol: 6.0)      -> Pos. Virtuelle 4      [Cycle 1 | Bac 4]
+  ↳ Courrier O4         (Vol: 6.0)      -> Pos. Virtuelle 5      [Cycle 1 | Bac 5]
+  ↳ Courrier O5         (Vol: 7.0)      -> Pos. Virtuelle 6      [Cycle 1 | Bac 6]
+  ↳ Courrier O6         (Vol: 8.0)      -> Pos. Virtuelle 7      [Cycle 1 | Bac 7]
+  ↳ Courrier O7         (Vol: 8.0)      -> Pos. Virtuelle 12     [Cycle 1 | Bac 12]
+  ↳ Courrier O8         (Vol: 10.0)     -> Pos. Virtuelle 13     [Cycle 1 | Bac 13]
+
+ TOURNÉE 11 (Total : 10 courriers)
+  ↳ Courrier O1         (Vol: 10.0)     -> Pos. Virtuelle 2      [Cycle 1 | Bac 2]
+  ↳ Courrier O2         (Vol: 5.0)      -> Pos. Virtuelle 3      [Cycle 1 | Bac 3]
+  ↳ Courrier O3         (Vol: 11.0)     -> Pos. Virtuelle 4      [Cycle 1 | Bac 4]
+  ↳ Courrier O4         (Vol: 10.0)     -> Pos. Virtuelle 5      [Cycle 1 | Bac 5]
+  ↳ Courrier O5         (Vol: 8.0)      -> Pos. Virtuelle 7      [Cycle 1 | Bac 7]
+  ↳ Courrier O6         (Vol: 5.0)      -> Pos. Virtuelle 9      [Cycle 1 | Bac 9]
+  ↳ Courrier O7         (Vol: 8.0)      -> Pos. Virtuelle 10     [Cycle 1 | Bac 10]
+  ↳ Courrier O8         (Vol: 8.0)      -> Pos. Virtuelle 11     [Cycle 1 | Bac 11]
+  ↳ Courrier O9         (Vol: 6.0)      -> Pos. Virtuelle 12     [Cycle 1 | Bac 12]
+  ↳ Courrier O10        (Vol: 8.0)      -> Pos. Virtuelle 13     [Cycle 1 | Bac 13]
+
+ TOURNÉE 12 (Total : 11 courriers)
+  ↳ Courrier O1         (Vol: 6.0)      -> Pos. Virtuelle 1      [Cycle 1 | Bac 1]
+  ↳ Courrier O2         (Vol: 7.0)      -> Pos. Virtuelle 2      [Cycle 1 | Bac 2]
+  ↳ Courrier O3         (Vol: 7.0)      -> Pos. Virtuelle 3      [Cycle 1 | Bac 3]
+  ↳ Courrier O4         (Vol: 10.0)     -> Pos. Virtuelle 5      [Cycle 1 | Bac 5]
+  ↳ Courrier O5         (Vol: 8.0)      -> Pos. Virtuelle 6      [Cycle 1 | Bac 6]
+  ↳ Courrier O6         (Vol: 6.0)      -> Pos. Virtuelle 9      [Cycle 1 | Bac 9]
+  ↳ Courrier O7         (Vol: 8.0)      -> Pos. Virtuelle 10     [Cycle 1 | Bac 10]
+  ↳ Courrier O8         (Vol: 5.0)      -> Pos. Virtuelle 11     [Cycle 1 | Bac 11]
+  ↳ Courrier O9         (Vol: 8.0)      -> Pos. Virtuelle 14     [Cycle 1 | Bac 14]
+  ↳ Courrier O10        (Vol: 8.0)      -> Pos. Virtuelle 15     [Cycle 1 | Bac 15]
+  ↳ Courrier O11        (Vol: 6.0)      -> Pos. Virtuelle 16     [Cycle 1 | Bac 16]
+
+ TOURNÉE 13 (Total : 11 courriers)
+  ↳ Courrier O1         (Vol: 7.0)      -> Pos. Virtuelle 1      [Cycle 1 | Bac 1]
+  ↳ Courrier O2         (Vol: 7.0)      -> Pos. Virtuelle 3      [Cycle 1 | Bac 3]
+  ↳ Courrier O3         (Vol: 8.0)      -> Pos. Virtuelle 4      [Cycle 1 | Bac 4]
+  ↳ Courrier O4         (Vol: 10.0)     -> Pos. Virtuelle 5      [Cycle 1 | Bac 5]
+  ↳ Courrier O5         (Vol: 6.0)      -> Pos. Virtuelle 6      [Cycle 1 | Bac 6]
+  ↳ Courrier O6         (Vol: 8.0)      -> Pos. Virtuelle 7      [Cycle 1 | Bac 7]
+  ↳ Courrier O7         (Vol: 8.0)      -> Pos. Virtuelle 8      [Cycle 1 | Bac 8]
+  ↳ Courrier O8         (Vol: 6.0)      -> Pos. Virtuelle 9      [Cycle 1 | Bac 9]
+  ↳ Courrier O9         (Vol: 6.0)      -> Pos. Virtuelle 13     [Cycle 1 | Bac 13]
+  ↳ Courrier O10        (Vol: 8.0)      -> Pos. Virtuelle 14     [Cycle 1 | Bac 14]
+  ↳ Courrier O11        (Vol: 8.0)      -> Pos. Virtuelle 16     [Cycle 1 | Bac 16]
+
+ TOURNÉE 14 (Total : 10 courriers)
+  ↳ Courrier O1         (Vol: 11.0)     -> Pos. Virtuelle 2      [Cycle 1 | Bac 2]
+  ↳ Courrier O2         (Vol: 4.0)      -> Pos. Virtuelle 3      [Cycle 1 | Bac 3]
+  ↳ Courrier O3         (Vol: 8.0)      -> Pos. Virtuelle 4      [Cycle 1 | Bac 4]
+  ↳ Courrier O4         (Vol: 8.0)      -> Pos. Virtuelle 5      [Cycle 1 | Bac 5]
+  ↳ Courrier O5         (Vol: 5.0)      -> Pos. Virtuelle 6      [Cycle 1 | Bac 6]
+  ↳ Courrier O6         (Vol: 10.0)     -> Pos. Virtuelle 7      [Cycle 1 | Bac 7]
+  ↳ Courrier O7         (Vol: 8.0)      -> Pos. Virtuelle 8      [Cycle 1 | Bac 8]
+  ↳ Courrier O8         (Vol: 8.0)      -> Pos. Virtuelle 10     [Cycle 1 | Bac 10]
+  ↳ Courrier O9         (Vol: 5.0)      -> Pos. Virtuelle 11     [Cycle 1 | Bac 11]
+  ↳ Courrier O10        (Vol: 10.0)     -> Pos. Virtuelle 13     [Cycle 1 | Bac 13]
+
+ TOURNÉE 15 (Total : 8 courriers)
+  ↳ Courrier O1         (Vol: 5.0)      -> Pos. Virtuelle 1      [Cycle 1 | Bac 1]
+  ↳ Courrier O2         (Vol: 8.0)      -> Pos. Virtuelle 2      [Cycle 1 | Bac 2]
+  ↳ Courrier O3         (Vol: 8.0)      -> Pos. Virtuelle 3      [Cycle 1 | Bac 3]
+  ↳ Courrier O4         (Vol: 6.0)      -> Pos. Virtuelle 7      [Cycle 1 | Bac 7]
+  ↳ Courrier O5         (Vol: 8.0)      -> Pos. Virtuelle 8      [Cycle 1 | Bac 8]
+  ↳ Courrier O6         (Vol: 8.0)      -> Pos. Virtuelle 9      [Cycle 1 | Bac 9]
+  ↳ Courrier O7         (Vol: 8.0)      -> Pos. Virtuelle 10     [Cycle 1 | Bac 10]
+  ↳ Courrier O8         (Vol: 6.0)      -> Pos. Virtuelle 14     [Cycle 1 | Bac 14]
+
+ TOURNÉE 16 (Total : 12 courriers)
+  ↳ Courrier O1         (Vol: 8.0)      -> Pos. Virtuelle 2      [Cycle 1 | Bac 2]
+  ↳ Courrier O2         (Vol: 8.0)      -> Pos. Virtuelle 3      [Cycle 1 | Bac 3]
+  ↳ Courrier O3         (Vol: 11.0)     -> Pos. Virtuelle 4      [Cycle 1 | Bac 4]
+  ↳ Courrier O4         (Vol: 10.0)     -> Pos. Virtuelle 5      [Cycle 1 | Bac 5]
+  ↳ Courrier O5         (Vol: 5.0)      -> Pos. Virtuelle 6      [Cycle 1 | Bac 6]
+  ↳ Courrier O6         (Vol: 8.0)      -> Pos. Virtuelle 7      [Cycle 1 | Bac 7]
+  ↳ Courrier O7         (Vol: 8.0)      -> Pos. Virtuelle 8      [Cycle 1 | Bac 8]
+  ↳ Courrier O8         (Vol: 10.0)     -> Pos. Virtuelle 9      [Cycle 1 | Bac 9]
+  ↳ Courrier O9         (Vol: 8.0)      -> Pos. Virtuelle 10     [Cycle 1 | Bac 10]
+  ↳ Courrier O10        (Vol: 8.0)      -> Pos. Virtuelle 11     [Cycle 1 | Bac 11]
+  ↳ Courrier O11        (Vol: 8.0)      -> Pos. Virtuelle 12     [Cycle 1 | Bac 12]
+  ↳ Courrier O12        (Vol: 8.0)      -> Pos. Virtuelle 16     [Cycle 1 | Bac 16]
+
+ TOURNÉE 17 (Total : 9 courriers)
+  ↳ Courrier O1         (Vol: 5.0)      -> Pos. Virtuelle 1      [Cycle 1 | Bac 1]
+  ↳ Courrier O2         (Vol: 8.0)      -> Pos. Virtuelle 2      [Cycle 1 | Bac 2]
+  ↳ Courrier O3         (Vol: 7.0)      -> Pos. Virtuelle 3      [Cycle 1 | Bac 3]
+  ↳ Courrier O4         (Vol: 6.0)      -> Pos. Virtuelle 4      [Cycle 1 | Bac 4]
+  ↳ Courrier O5         (Vol: 6.0)      -> Pos. Virtuelle 8      [Cycle 1 | Bac 8]
+  ↳ Courrier O6         (Vol: 8.0)      -> Pos. Virtuelle 12     [Cycle 1 | Bac 12]
+  ↳ Courrier O7         (Vol: 10.0)     -> Pos. Virtuelle 13     [Cycle 1 | Bac 13]
+  ↳ Courrier O8         (Vol: 5.0)      -> Pos. Virtuelle 15     [Cycle 1 | Bac 15]
+  ↳ Courrier O9         (Vol: 6.0)      -> Pos. Virtuelle 16     [Cycle 1 | Bac 16]
+
+ TOURNÉE 18 (Total : 9 courriers)
+  ↳ Courrier O1         (Vol: 11.0)     -> Pos. Virtuelle 2      [Cycle 1 | Bac 2]
+  ↳ Courrier O2         (Vol: 9.0)      -> Pos. Virtuelle 3      [Cycle 1 | Bac 3]
+  ↳ Courrier O3         (Vol: 8.0)      -> Pos. Virtuelle 5      [Cycle 1 | Bac 5]
+  ↳ Courrier O4         (Vol: 8.0)      -> Pos. Virtuelle 6      [Cycle 1 | Bac 6]
+  ↳ Courrier O5         (Vol: 6.0)      -> Pos. Virtuelle 11     [Cycle 1 | Bac 11]
+  ↳ Courrier O6         (Vol: 6.0)      -> Pos. Virtuelle 13     [Cycle 1 | Bac 13]
+  ↳ Courrier O7         (Vol: 8.0)      -> Pos. Virtuelle 14     [Cycle 1 | Bac 14]
+  ↳ Courrier O8         (Vol: 8.0)      -> Pos. Virtuelle 15     [Cycle 1 | Bac 15]
+  ↳ Courrier O9         (Vol: 8.0)      -> Pos. Virtuelle 16     [Cycle 1 | Bac 16]
+
+ TOURNÉE 19 (Total : 9 courriers)
+  ↳ Courrier O1         (Vol: 8.0)      -> Pos. Virtuelle 1      [Cycle 1 | Bac 1]
+  ↳ Courrier O2         (Vol: 9.0)      -> Pos. Virtuelle 4      [Cycle 1 | Bac 4]
+  ↳ Courrier O3         (Vol: 8.0)      -> Pos. Virtuelle 5      [Cycle 1 | Bac 5]
+  ↳ Courrier O4         (Vol: 5.0)      -> Pos. Virtuelle 6      [Cycle 1 | Bac 6]
+  ↳ Courrier O5         (Vol: 6.0)      -> Pos. Virtuelle 7      [Cycle 1 | Bac 7]
+  ↳ Courrier O6         (Vol: 6.0)      -> Pos. Virtuelle 10     [Cycle 1 | Bac 10]
+  ↳ Courrier O7         (Vol: 8.0)      -> Pos. Virtuelle 12     [Cycle 1 | Bac 12]
+  ↳ Courrier O8         (Vol: 6.0)      -> Pos. Virtuelle 13     [Cycle 1 | Bac 13]
+  ↳ Courrier O9         (Vol: 8.0)      -> Pos. Virtuelle 15     [Cycle 1 | Bac 15]
+
+ TOURNÉE 20 (Total : 11 courriers)
+  ↳ Courrier O1         (Vol: 6.0)      -> Pos. Virtuelle 2      [Cycle 1 | Bac 2]
+  ↳ Courrier O2         (Vol: 6.0)      -> Pos. Virtuelle 3      [Cycle 1 | Bac 3]
+  ↳ Courrier O3         (Vol: 8.0)      -> Pos. Virtuelle 4      [Cycle 1 | Bac 4]
+  ↳ Courrier O4         (Vol: 6.0)      -> Pos. Virtuelle 5      [Cycle 1 | Bac 5]
+  ↳ Courrier O5         (Vol: 8.0)      -> Pos. Virtuelle 6      [Cycle 1 | Bac 6]
+  ↳ Courrier O6         (Vol: 6.0)      -> Pos. Virtuelle 7      [Cycle 1 | Bac 7]
+  ↳ Courrier O7         (Vol: 8.0)      -> Pos. Virtuelle 8      [Cycle 1 | Bac 8]
+  ↳ Courrier O8         (Vol: 8.0)      -> Pos. Virtuelle 9      [Cycle 1 | Bac 9]
+  ↳ Courrier O9         (Vol: 8.0)      -> Pos. Virtuelle 10     [Cycle 1 | Bac 10]
+  ↳ Courrier O10        (Vol: 6.0)      -> Pos. Virtuelle 13     [Cycle 1 | Bac 13]
+  ↳ Courrier O11        (Vol: 10.0)     -> Pos. Virtuelle 15     [Cycle 1 | Bac 15]
+
+==================================================

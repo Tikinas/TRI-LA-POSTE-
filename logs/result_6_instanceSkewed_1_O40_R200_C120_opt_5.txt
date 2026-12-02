@@ -1,0 +1,333 @@
+======================================================
+  PARAMÈTRES DE L'INSTANCE
+======================================================
+Sorties physiques (Bacs) : 40
+Tournées à traiter       : 200
+Capacité d'un bac        : 120
+Sessions optimales       : 5
+------------------------------------------------------
+Objets max (m_max)       : 28
+K_max                    : 200  (5 sessions × 40 bacs)
+Charge cible (L*)        : 600.0
+MAD du Fichier           : 0.0
+======================================================
+Set parameter Username
+Academic license - for non-commercial use only - expires 2027-04-25
+Set parameter TimeLimit to value 300
+Set parameter MIPGap to value 0.0001
+
+=== FENÊTRAGE DES TOURNÉES ===
+Tournée 1 | taille=25 | petite | fenêtre=1:40
+Tournée 2 | taille=18 | petite | fenêtre=1:40
+Tournée 3 | taille=20 | petite | fenêtre=1:40
+Tournée 4 | taille=17 | petite | fenêtre=1:40
+Tournée 5 | taille=28 | petite | fenêtre=1:40
+Tournée 6 | taille=20 | petite | fenêtre=1:40
+Tournée 7 | taille=17 | petite | fenêtre=1:40
+Tournée 8 | taille=24 | petite | fenêtre=1:40
+Tournée 9 | taille=24 | petite | fenêtre=1:40
+Tournée 10 | taille=17 | petite | fenêtre=1:40
+Tournée 11 | taille=11 | petite | fenêtre=1:40
+Tournée 12 | taille=18 | petite | fenêtre=1:40
+Tournée 13 | taille=19 | petite | fenêtre=1:40
+Tournée 14 | taille=26 | petite | fenêtre=1:40
+Tournée 15 | taille=19 | petite | fenêtre=1:40
+Tournée 16 | taille=17 | petite | fenêtre=1:40
+Tournée 17 | taille=19 | petite | fenêtre=1:40
+Tournée 18 | taille=12 | petite | fenêtre=1:40
+Tournée 19 | taille=20 | petite | fenêtre=1:40
+Tournée 20 | taille=19 | petite | fenêtre=1:40
+Tournée 21 | taille=19 | petite | fenêtre=1:40
+Tournée 22 | taille=14 | petite | fenêtre=1:40
+Tournée 23 | taille=21 | petite | fenêtre=1:40
+Tournée 24 | taille=22 | petite | fenêtre=1:40
+Tournée 25 | taille=18 | petite | fenêtre=1:40
+Tournée 26 | taille=13 | petite | fenêtre=1:40
+Tournée 27 | taille=21 | petite | fenêtre=1:40
+Tournée 28 | taille=15 | petite | fenêtre=1:40
+Tournée 29 | taille=20 | petite | fenêtre=1:40
+Tournée 30 | taille=20 | petite | fenêtre=1:40
+Tournée 31 | taille=18 | petite | fenêtre=1:40
+Tournée 32 | taille=26 | petite | fenêtre=1:40
+Tournée 33 | taille=18 | petite | fenêtre=1:40
+Tournée 34 | taille=19 | petite | fenêtre=1:40
+Tournée 35 | taille=25 | petite | fenêtre=1:40
+Tournée 36 | taille=22 | petite | fenêtre=1:40
+Tournée 37 | taille=15 | petite | fenêtre=1:40
+Tournée 38 | taille=22 | petite | fenêtre=1:40
+Tournée 39 | taille=25 | petite | fenêtre=1:40
+Tournée 40 | taille=20 | petite | fenêtre=1:40
+Tournée 41 | taille=23 | petite | fenêtre=1:40
+Tournée 42 | taille=22 | petite | fenêtre=1:40
+Tournée 43 | taille=14 | petite | fenêtre=1:40
+Tournée 44 | taille=20 | petite | fenêtre=1:40
+Tournée 45 | taille=21 | petite | fenêtre=1:40
+Tournée 46 | taille=18 | petite | fenêtre=1:40
+Tournée 47 | taille=23 | petite | fenêtre=1:40
+Tournée 48 | taille=20 | petite | fenêtre=1:40
+Tournée 49 | taille=22 | petite | fenêtre=1:40
+Tournée 50 | taille=12 | petite | fenêtre=1:40
+Tournée 51 | taille=20 | petite | fenêtre=1:40
+Tournée 52 | taille=23 | petite | fenêtre=1:40
+Tournée 53 | taille=22 | petite | fenêtre=1:40
+Tournée 54 | taille=19 | petite | fenêtre=1:40
+Tournée 55 | taille=15 | petite | fenêtre=1:40
+Tournée 56 | taille=24 | petite | fenêtre=1:40
+Tournée 57 | taille=21 | petite | fenêtre=1:40
+Tournée 58 | taille=19 | petite | fenêtre=1:40
+Tournée 59 | taille=23 | petite | fenêtre=1:40
+Tournée 60 | taille=24 | petite | fenêtre=1:40
+Tournée 61 | taille=20 | petite | fenêtre=1:40
+Tournée 62 | taille=21 | petite | fenêtre=1:40
+Tournée 63 | taille=21 | petite | fenêtre=1:40
+Tournée 64 | taille=18 | petite | fenêtre=1:40
+Tournée 65 | taille=22 | petite | fenêtre=1:40
+Tournée 66 | taille=26 | petite | fenêtre=1:40
+Tournée 67 | taille=21 | petite | fenêtre=1:40
+Tournée 68 | taille=17 | petite | fenêtre=1:40
+Tournée 69 | taille=16 | petite | fenêtre=1:40
+Tournée 70 | taille=15 | petite | fenêtre=1:40
+Tournée 71 | taille=21 | petite | fenêtre=1:40
+Tournée 72 | taille=20 | petite | fenêtre=1:40
+Tournée 73 | taille=18 | petite | fenêtre=1:40
+Tournée 74 | taille=21 | petite | fenêtre=1:40
+Tournée 75 | taille=13 | petite | fenêtre=1:40
+Tournée 76 | taille=23 | petite | fenêtre=1:40
+Tournée 77 | taille=21 | petite | fenêtre=1:40
+Tournée 78 | taille=17 | petite | fenêtre=1:40
+Tournée 79 | taille=18 | petite | fenêtre=1:40
+Tournée 80 | taille=22 | petite | fenêtre=1:40
+Tournée 81 | taille=20 | petite | fenêtre=1:40
+Tournée 82 | taille=25 | petite | fenêtre=1:40
+Tournée 83 | taille=19 | petite | fenêtre=1:40
+Tournée 84 | taille=15 | petite | fenêtre=1:40
+Tournée 85 | taille=21 | petite | fenêtre=1:40
+Tournée 86 | taille=23 | petite | fenêtre=1:40
+Tournée 87 | taille=24 | petite | fenêtre=1:40
+Tournée 88 | taille=17 | petite | fenêtre=1:40
+Tournée 89 | taille=21 | petite | fenêtre=1:40
+Tournée 90 | taille=19 | petite | fenêtre=1:40
+Tournée 91 | taille=13 | petite | fenêtre=1:40
+Tournée 92 | taille=20 | petite | fenêtre=1:40
+Tournée 93 | taille=18 | petite | fenêtre=1:40
+Tournée 94 | taille=21 | petite | fenêtre=1:40
+Tournée 95 | taille=18 | petite | fenêtre=1:40
+Tournée 96 | taille=23 | petite | fenêtre=1:40
+Tournée 97 | taille=21 | petite | fenêtre=1:40
+Tournée 98 | taille=18 | petite | fenêtre=1:40
+Tournée 99 | taille=25 | petite | fenêtre=1:40
+Tournée 100 | taille=21 | petite | fenêtre=1:40
+Tournée 101 | taille=21 | petite | fenêtre=1:40
+Tournée 102 | taille=21 | petite | fenêtre=1:40
+Tournée 103 | taille=19 | petite | fenêtre=1:40
+Tournée 104 | taille=22 | petite | fenêtre=1:40
+Tournée 105 | taille=22 | petite | fenêtre=1:40
+Tournée 106 | taille=17 | petite | fenêtre=1:40
+Tournée 107 | taille=21 | petite | fenêtre=1:40
+Tournée 108 | taille=19 | petite | fenêtre=1:40
+Tournée 109 | taille=19 | petite | fenêtre=1:40
+Tournée 110 | taille=19 | petite | fenêtre=1:40
+Tournée 111 | taille=21 | petite | fenêtre=1:40
+Tournée 112 | taille=22 | petite | fenêtre=1:40
+Tournée 113 | taille=20 | petite | fenêtre=1:40
+Tournée 114 | taille=18 | petite | fenêtre=1:40
+Tournée 115 | taille=25 | petite | fenêtre=1:40
+Tournée 116 | taille=22 | petite | fenêtre=1:40
+Tournée 117 | taille=18 | petite | fenêtre=1:40
+Tournée 118 | taille=18 | petite | fenêtre=1:40
+Tournée 119 | taille=19 | petite | fenêtre=1:40
+Tournée 120 | taille=25 | petite | fenêtre=1:40
+Tournée 121 | taille=21 | petite | fenêtre=1:40
+Tournée 122 | taille=19 | petite | fenêtre=1:40
+Tournée 123 | taille=18 | petite | fenêtre=1:40
+Tournée 124 | taille=24 | petite | fenêtre=1:40
+Tournée 125 | taille=21 | petite | fenêtre=1:40
+Tournée 126 | taille=17 | petite | fenêtre=1:40
+Tournée 127 | taille=27 | petite | fenêtre=1:40
+Tournée 128 | taille=20 | petite | fenêtre=1:40
+Tournée 129 | taille=23 | petite | fenêtre=1:40
+Tournée 130 | taille=19 | petite | fenêtre=1:40
+Tournée 131 | taille=26 | petite | fenêtre=1:40
+Tournée 132 | taille=17 | petite | fenêtre=1:40
+Tournée 133 | taille=21 | petite | fenêtre=1:40
+Tournée 134 | taille=17 | petite | fenêtre=1:40
+Tournée 135 | taille=26 | petite | fenêtre=1:40
+Tournée 136 | taille=19 | petite | fenêtre=1:40
+Tournée 137 | taille=21 | petite | fenêtre=1:40
+Tournée 138 | taille=18 | petite | fenêtre=1:40
+Tournée 139 | taille=19 | petite | fenêtre=1:40
+Tournée 140 | taille=18 | petite | fenêtre=1:40
+Tournée 141 | taille=20 | petite | fenêtre=1:40
+Tournée 142 | taille=21 | petite | fenêtre=1:40
+Tournée 143 | taille=26 | petite | fenêtre=1:40
+Tournée 144 | taille=24 | petite | fenêtre=1:40
+Tournée 145 | taille=16 | petite | fenêtre=1:40
+Tournée 146 | taille=18 | petite | fenêtre=1:40
+Tournée 147 | taille=16 | petite | fenêtre=1:40
+Tournée 148 | taille=23 | petite | fenêtre=1:40
+Tournée 149 | taille=24 | petite | fenêtre=1:40
+Tournée 150 | taille=17 | petite | fenêtre=1:40
+Tournée 151 | taille=23 | petite | fenêtre=1:40
+Tournée 152 | taille=16 | petite | fenêtre=1:40
+Tournée 153 | taille=22 | petite | fenêtre=1:40
+Tournée 154 | taille=19 | petite | fenêtre=1:40
+Tournée 155 | taille=28 | petite | fenêtre=1:40
+Tournée 156 | taille=22 | petite | fenêtre=1:40
+Tournée 157 | taille=17 | petite | fenêtre=1:40
+Tournée 158 | taille=24 | petite | fenêtre=1:40
+Tournée 159 | taille=16 | petite | fenêtre=1:40
+Tournée 160 | taille=20 | petite | fenêtre=1:40
+Tournée 161 | taille=26 | petite | fenêtre=1:40
+Tournée 162 | taille=23 | petite | fenêtre=1:40
+Tournée 163 | taille=18 | petite | fenêtre=1:40
+Tournée 164 | taille=21 | petite | fenêtre=1:40
+Tournée 165 | taille=18 | petite | fenêtre=1:40
+Tournée 166 | taille=26 | petite | fenêtre=1:40
+Tournée 167 | taille=17 | petite | fenêtre=1:40
+Tournée 168 | taille=21 | petite | fenêtre=1:40
+Tournée 169 | taille=19 | petite | fenêtre=1:40
+Tournée 170 | taille=16 | petite | fenêtre=1:40
+Tournée 171 | taille=15 | petite | fenêtre=1:40
+Tournée 172 | taille=18 | petite | fenêtre=1:40
+Tournée 173 | taille=13 | petite | fenêtre=1:40
+Tournée 174 | taille=14 | petite | fenêtre=1:40
+Tournée 175 | taille=24 | petite | fenêtre=1:40
+Tournée 176 | taille=17 | petite | fenêtre=1:40
+Tournée 177 | taille=24 | petite | fenêtre=1:40
+Tournée 178 | taille=22 | petite | fenêtre=1:40
+Tournée 179 | taille=22 | petite | fenêtre=1:40
+Tournée 180 | taille=18 | petite | fenêtre=1:40
+Tournée 181 | taille=12 | petite | fenêtre=1:40
+Tournée 182 | taille=18 | petite | fenêtre=1:40
+Tournée 183 | taille=25 | petite | fenêtre=1:40
+Tournée 184 | taille=19 | petite | fenêtre=1:40
+Tournée 185 | taille=22 | petite | fenêtre=1:40
+Tournée 186 | taille=21 | petite | fenêtre=1:40
+Tournée 187 | taille=17 | petite | fenêtre=1:40
+Tournée 188 | taille=17 | petite | fenêtre=1:40
+Tournée 189 | taille=14 | petite | fenêtre=1:40
+Tournée 190 | taille=25 | petite | fenêtre=1:40
+Tournée 191 | taille=21 | petite | fenêtre=1:40
+Tournée 192 | taille=28 | petite | fenêtre=1:40
+Tournée 193 | taille=26 | petite | fenêtre=1:40
+Tournée 194 | taille=21 | petite | fenêtre=1:40
+Tournée 195 | taille=23 | petite | fenêtre=1:40
+Tournée 196 | taille=18 | petite | fenêtre=1:40
+Tournée 197 | taille=20 | petite | fenêtre=1:40
+Tournée 198 | taille=18 | petite | fenêtre=1:40
+Tournée 199 | taille=20 | petite | fenêtre=1:40
+Tournée 200 | taille=23 | petite | fenêtre=1:40
+
+[Fenêtrage] 681313 / 802400 variables éliminées
+[Fenêtrage] 121087 variables actives
+
+[Warm start] Initialisation depuis la solution de référence...
+[Warm start] 4012 variables initialisées
+
+⏳ Résolution en cours...
+Set parameter MIPGap to value 0.0001
+Set parameter TimeLimit to value 300
+Gurobi Optimizer version 13.0.0 build v13.0.0rc1 (linux64 - "Ubuntu 24.04.2 LTS")
+
+CPU model: 11th Gen Intel(R) Core(TM) i7-11370H @ 3.30GHz, instruction set [SSE2|AVX|AVX2|AVX512]
+Thread count: 4 physical cores, 8 logical processors, using up to 8 threads
+
+Non-default parameters:
+TimeLimit  300
+
+Optimize a model with 15944 rows, 802480 columns and 1428520 nonzeros (Min)
+Model fingerprint: 0xc6451932
+Model has 40 linear objective coefficients
+Variable types: 80 continuous, 802400 integer (802400 binary)
+Coefficient statistics:
+  Matrix range     [1e+00, 4e+01]
+  Objective range  [3e-02, 3e-02]
+  Bounds range     [0e+00, 0e+00]
+  RHS range        [1e+00, 6e+02]
+
+User MIP start produced solution with objective 0 (0.50s)
+Loaded user MIP start with objective 0
+
+
+Explored 0 nodes (0 simplex iterations) in 0.59 seconds (0.21 work units)
+Thread count was 1 (of 8 available processors)
+
+Solution count 1: 0 
+
+Optimal solution found (tolerance 1.00e-04)
+Best objective 0.000000000000e+00, best bound 0.000000000000e+00, gap 0.0000%
+
+User-callback calls 40, time in user-callback 0.00 sec
+
+======================================================
+  SOLUTION OPTIMALE TROUVÉE
+======================================================
+MAD du Fichier : 0.0  (solution de référence déjà parfaite)
+MAD Optimisé   : 0.0
+
+--- COMPARAISON DES CHARGES (20 bacs) ---
+Bac	| Fichier	| Optimisé	| Écart L*
+-------------------------------------------------------
+1	| 600.0	| 600.0	| 0.0
+2	| 600.0	| 600.0	| 0.0
+3	| 600.0	| 600.0	| 0.0
+4	| 600.0	| 600.0	| 0.0
+5	| 600.0	| 600.0	| 0.0
+6	| 600.0	| 600.0	| 0.0
+7	| 600.0	| 600.0	| 0.0
+8	| 600.0	| 600.0	| 0.0
+9	| 600.0	| 600.0	| 0.0
+10	| 600.0	| 600.0	| 0.0
+11	| 600.0	| 600.0	| 0.0
+12	| 600.0	| 600.0	| 0.0
+13	| 600.0	| 600.0	| 0.0
+14	| 600.0	| 600.0	| 0.0
+15	| 600.0	| 600.0	| 0.0
+16	| 600.0	| 600.0	| 0.0
+17	| 600.0	| 600.0	| 0.0
+18	| 600.0	| 600.0	| 0.0
+19	| 600.0	| 600.0	| 0.0
+20	| 600.0	| 600.0	| 0.0
+...	| ...		| ...		| ...
+
+=== CONTENU DES BACS — PASSE 2 (FINAL) ===
+Bac 1 | charge=600.0 | L*=600.0 | écart=0.0
+Bac 2 | charge=600.0 | L*=600.0 | écart=0.0
+Bac 3 | charge=600.0 | L*=600.0 | écart=0.0
+Bac 4 | charge=600.0 | L*=600.0 | écart=0.0
+Bac 5 | charge=600.0 | L*=600.0 | écart=0.0
+Bac 6 | charge=600.0 | L*=600.0 | écart=0.0
+Bac 7 | charge=600.0 | L*=600.0 | écart=0.0
+Bac 8 | charge=600.0 | L*=600.0 | écart=0.0
+Bac 9 | charge=600.0 | L*=600.0 | écart=0.0
+Bac 10 | charge=600.0 | L*=600.0 | écart=0.0
+Bac 11 | charge=600.0 | L*=600.0 | écart=0.0
+Bac 12 | charge=600.0 | L*=600.0 | écart=0.0
+Bac 13 | charge=600.0 | L*=600.0 | écart=0.0
+Bac 14 | charge=600.0 | L*=600.0 | écart=0.0
+Bac 15 | charge=600.0 | L*=600.0 | écart=0.0
+Bac 16 | charge=600.0 | L*=600.0 | écart=0.0
+Bac 17 | charge=600.0 | L*=600.0 | écart=0.0
+Bac 18 | charge=600.0 | L*=600.0 | écart=0.0
+Bac 19 | charge=600.0 | L*=600.0 | écart=0.0
+Bac 20 | charge=600.0 | L*=600.0 | écart=0.0
+Bac 21 | charge=600.0 | L*=600.0 | écart=0.0
+Bac 22 | charge=600.0 | L*=600.0 | écart=0.0
+Bac 23 | charge=600.0 | L*=600.0 | écart=0.0
+Bac 24 | charge=600.0 | L*=600.0 | écart=0.0
+Bac 25 | charge=600.0 | L*=600.0 | écart=0.0
+Bac 26 | charge=600.0 | L*=600.0 | écart=0.0
+Bac 27 | charge=600.0 | L*=600.0 | écart=0.0
+Bac 28 | charge=600.0 | L*=600.0 | écart=0.0
+Bac 29 | charge=600.0 | L*=600.0 | écart=0.0
+Bac 30 | charge=600.0 | L*=600.0 | écart=0.0
+Bac 31 | charge=600.0 | L*=600.0 | écart=0.0
+Bac 32 | charge=600.0 | L*=600.0 | écart=0.0
+Bac 33 | charge=600.0 | L*=600.0 | écart=0.0
+Bac 34 | charge=600.0 | L*=600.0 | écart=0.0
+Bac 35 | charge=600.0 | L*=600.0 | écart=0.0
+Bac 36 | charge=600.0 | L*=600.0 | écart=0.0
+Bac 37 | charge=600.0 | L*=600.0 | écart=0.0
+Bac 38 | charge=600.0 | L*=600.0 | écart=0.0
+Bac 39 | charge=600.0 | L*=600.0 | écart=0.0
+Bac 40 | charge=600.0 | L*=600.0 | écart=0.0

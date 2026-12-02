@@ -1,0 +1,13 @@
+
+Gurobi 11.0.3 (linux64, gurobi_cl) logging started Sat Apr 25 16:18:08 2026
+
+Set parameter Username
+Set parameter LogFile to value "gurobi.log"
+Using license file /home/tikinas/gurobi.lic
+
+Gurobi 11.0.3 (linux64, gurobi_cl) logging started Sat Apr 25 16:30:14 2026
+
+Set parameter Username
+Set parameter LogFile to value "gurobi.log"
+Using license file /home/tikinas/gurobi.lic
+Academic license - for non-commercial use only - expires 2027-04-25
