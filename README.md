@@ -1,226 +1,59 @@
+# Optimisation du tri du courrier par programmation linéaire en nombres entiers
 
-# Postal Sorting Optimization Using Mixed-Integer Programming
+### Lissage de charge dans les systèmes de tri postal en deux passes (positions virtuelles et fenêtrage dynamique)
 
-### Workload Balancing in Two-Pass Postal Sorting Systems
+Projet de recherche en **Recherche Opérationnelle / Optimisation** portant sur le lissage de charge dans les systèmes automatisés de tri postal (**Tri Complet Distribution — TCD**) à La Poste via la **Programmation Linéaire en Nombres Entiers (PLNE / MILP)**, des **positions de tri virtuelles** et un **fenêtrage dynamique** de l'espace de recherche.
 
-An Operations Research project addressing workload balancing in automated postal sorting systems through **Mixed-Integer Linear Programming (MILP)**, virtual sorting positions, and dynamic search-space reduction.
+**Projet de recherche académique | Master 1 Informatique — Optimisation en Recherche Opérationnelle (ORO)**  
+**Nantes Université (Faculté des Sciences et Techniques) · Laboratoire LS2N · 2025–2026**
 
-**Academic Research Project | Nantes Université | 2025–2026**
-
-**Technologies:** Julia · JuMP · Gurobi · HiGHS · MILP
+**Auteurs :** Tikinas Abboud, Wissem Benaida, Massinissa Sokri  
+**Encadrant :** Evgeny Gurevsky  
+**Stack technique :** Julia (`1.10.3`) · JuMP (`1.23.5`) · Gurobi (`12.0.0`) · HiGHS · PLNE
 
 ---
 
-## Key Highlights
+## Points clés
 
-| Indicator | Experimental Result |
+| Indicateur | Valeur rapportée |
 |---|---|
-| Maximum variable reduction | 92.4% |
-| Largest tested model | 3.2 million initial binary variables |
-| Best workload balancing improvement | 100% |
-| Benchmark | 9 instances, 3 families |
-| Main solver | Gurobi 12.0 |
-| Maximum solving time | 300 seconds |
-
-The proposed approach successfully achieves perfectly balanced workloads on several benchmark instances while significantly reducing the size of the optimization model.
+| Élimination maximale de variables (fenêtrage) | Jusqu'à **92,4 %** (`Contained O40-R400`) |
+| Plus grande taille de modèle testée | **3 200 000** variables binaires initiales (réduites à **242 186** actives) |
+| Réduction du déséquilibre (MAD) | **69,6 % à 100 %** selon les instances testées |
+| Benchmark principal | **9 instances** réparties sur **3 familles** (`Chunk`, `Contained`, `Skewed`) |
+| Solveur et budget | **Gurobi 12.0.0** via **JuMP 1.23.5**, limite **300 s**, $\text{MIPGap}$ cible de $10^{-4}$ |
 
 ---
 
-## 1. Project Overview
+## 1. Contexte industriel et scientifique
 
-### Industrial Context
+### Tri en deux passes et enjeu ergonomique
+Dans les Plateformes Industrielles du Courrier (PIC) de La Poste, les machines de tri (notamment de type *MTIPF*) ne disposent pas d'espace de stockage intermédiaire (*buffer*) et fonctionnent en deux passes :
+1. **Passe 1 (Éclatement) :** les plis entrants sont répartis dans des bacs physiques de sortie selon leur position dans la tournée de distribution.
+2. **Réinjection séquentielle et Passe 2 (Séquençage) :** les bacs sont vidés puis réinjectés dans l'ordre croissant de leurs indices afin d'ordonner les plis par tournée pour la distribution.
 
-La Poste operates automated sorting systems in which incoming mail must be organized into delivery routes.
+L'affectation classique (*left-aligned*) surcharge systématiquement les premiers bacs tout en laissant les derniers quasiment vides, ce qui crée des charges inégales et imprévisibles lors de la manutention manuelle entre les passes et favorise les troubles musculo-squelettiques (**TMS**).
 
-Sorting machines contain a limited number of physical output bins. During the sorting process, these bins must be manually emptied and their contents reintroduced into the machine.
-
-A major operational issue is the uneven distribution of mail across bins.
-
-Conventional assignments tend to overload the first bins while leaving others almost empty.
-
-This creates:
-
-- Uneven physical workloads for operators.
-- Unpredictable handling requirements.
-- Potential ergonomic risks.
-- Inefficient workload distribution.
-
-### Research Objective
-
-The objective is to minimize workload imbalance across physical output bins while preserving the ordering constraints required by the postal sorting process.
-
-The problem belongs to the field of **combinatorial optimization** and is closely related to precedence-constrained assembly line balancing.
-
-Our research investigates whether extending the assignment space through virtual sorting positions can improve workload balancing without violating sorting constraints.
+### Limite du modèle de référence
+Les formulations PLNE de référence (s'appuyant notamment sur Braud, 2025 et Amann, 2023) supposent implicitement $|M(r)| \le |O|$ pour toute tournée $r$, ce qui peut rendre le modèle infaisable dès qu'une tournée comporte davantage de plis que de bacs physiques disponibles.
 
 ---
 
-## 2. Understanding the Sorting Process
+## 2. Contributions méthodologiques
 
-Postal sorting relies on two successive passes.
+### 2.1 Modèle déroulé avec positions virtuelles
+Pour lever la contrainte $|M(r)| \le |O|$ et accroître la flexibilité de lissage (y compris sur des instances multi-sessions), l'espace d'affectation est étendu à $K_{\max}$ **positions virtuelles** $\mathcal{K} = \{1, \dots, K_{\max}\}$ :
 
-### First Pass — Distribution
+$$K_{\max} = \left\lceil \frac{m_{\max}}{|O|} \right\rceil \cdot |O| + \text{marge}, \qquad m_{\max} = \max_{r \in R} |M(r)|$$
 
-Incoming mail items are assigned to output bins according to their position within a delivery route.
+Chaque position virtuelle $k' \in \mathcal{K}$ est associée linéairement à un bac physique $k \in O$ via une projection modulo :
 
-### Sequential Reinjection
+$$s(k') = ((k' - 1) \bmod |O|) + 1$$
 
-The contents of the bins are reintroduced into the sorting machine in a predefined order.
+Par exemple, avec $|O| = 4$ bacs physiques :
 
-### Second Pass — Sequencing
-
-Mail items are grouped by delivery route, producing sequences ready for distribution.
-
-### Precedence Constraints
-
-Each mail item belongs to a route and has a specific position within that route.
-
-The sorting assignment must preserve the order of consecutive items.
-
-If item `j` precedes item `j+1`, their assigned sorting positions must respect that precedence.
-
-This restriction creates a combinatorial optimization problem: balancing workloads without compromising delivery order.
-
----
-
-## 3. Mathematical Model
-
-### 3.1 Sets and Parameters
-
-Let:
-
-- `R`: set of delivery routes.
-- `M(r)`: ordered set of mail items in route `r`.
-- `O`: set of physical output bins.
-- `v[r,j]`: workload associated with item `j` of route `r`.
-- `K`: set of virtual sorting positions.
-- `K_max`: total number of virtual positions.
-
-The ideal workload per physical bin is:
-
-$$
-L^* =
-\frac{1}{|O|}
-\sum_{r \in R}
-\sum_{j \in M(r)}
-v_{r,j}
-$$
-
-### 3.2 Decision Variables
-
-The binary assignment variables are:
-
-$$
-x_{r,j,k'} =
-\begin{cases}
-1 & \text{if item }j\text{ of route }r
-\text{ is assigned to }k'\\
-0 & \text{otherwise}
-\end{cases}
-$$
-
-Additional continuous variables represent:
-
-- $L_k$: workload of physical bin $k$.
-- $z_k$: absolute deviation from the target workload.
-
-### 3.3 Objective Function
-
-The optimization criterion is the Mean Absolute Deviation (MAD):
-
-$$
-\min \frac{1}{|O|}
-\sum_{k\in O} z_k
-$$
-
-Subject to:
-
-$$
--z_k \leq L_k-L^* \leq z_k
-$$
-
-Minimizing MAD encourages a uniform distribution of workloads across the physical bins.
-
-Unlike variance-based criteria, absolute deviations can be linearized directly.
-
-### 3.4 Main Constraints
-
-The model includes:
-
-**Unique assignment**
-
-Every mail item must occupy exactly one virtual position.
-
-$$
-\sum_{k'\in K}x_{r,j,k'}=1
-$$
-
-**Non-overlapping positions**
-
-For each route, at most one mail item may occupy a given virtual position.
-
-$$
-\sum_{j\in M(r)}x_{r,j,k'}\leq 1
-$$
-
-**Strict precedence**
-
-Consecutive items within a route must occupy strictly increasing virtual positions.
-
-$$
-1+\sum_{k'\in K}k'x_{r,j,k'}
-\leq
-\sum_{k'\in K}k'x_{r,j+1,k'}
-$$
-
-**Physical workload aggregation**
-
-Virtual assignments are aggregated into their corresponding physical output bins.
-
-This mapping is described in the following section.
-
----
-
-## 4. Contribution I — Virtual Sorting Positions
-
-### Limitations of the Reference Model
-
-The reference MILP formulation restricts assignment decisions to the physical output bins.
-
-As a result, a route cannot contain more mail items than the number of available physical positions.
-
-This becomes problematic when:
-
-$$
-|M(r)|>|O|
-$$
-
-The reference formulation may then become infeasible.
-
-### Proposed Extension
-
-We introduce an expanded set of virtual sorting positions:
-
-$$
-K=\{1,\ldots,K_{\max}\}
-$$
-
-These positions represent successive logical uses of the same physical output bins.
-
-They do not require additional physical equipment.
-
-### Modulo Mapping
-
-A virtual position is associated with a physical bin through:
-
-$$
-s(k')=((k'-1)\bmod |O|)+1
-$$
-
-For example, with four physical bins:
-
-| Virtual position | Physical bin |
-|---|---|
+| Position virtuelle $k'$ | Bac physique associé $s(k')$ |
+| :---: | :---: |
 | 1 | 1 |
 | 2 | 2 |
 | 3 | 3 |
@@ -230,121 +63,65 @@ For example, with four physical bins:
 | 7 | 3 |
 | 8 | 4 |
 
-The physical workload becomes:
+### 2.2 Fenêtrage dynamique (ratio cubique)
+Pour limiter l'explosion combinatoire du nombre de variables binaires (de l'ordre de $|R| \times m_{\max} \times K_{\max}$), chaque tournée $r$ est restreinte à une fenêtre de positions autorisées $P^{(r)} \subseteq \mathcal{K}$ centrée autour de sa position médiane naturelle, selon un ratio cubique :
 
-$$
-L_k =
-\sum_{r\in R}
-\sum_{j\in M(r)}
-\sum_{\substack{k'\in K\\s(k')=k}}
-v_{r,j}x_{r,j,k'}
-$$
+$$\rho(r) = \left(\frac{|M(r)|}{m_{\max}}\right)^3, \qquad |P^{(r)}| = \max\left(|M(r)|,\; \lfloor \rho(r) \cdot K_{\max} \rfloor\right)$$
 
-This expression remains linear because the mapping is determined before optimization.
+L'exposant cubique accentue fortement l'écart entre petites et grandes tournées (une tournée deux fois plus courte que $m_{\max}$ reçoit une fenêtre huit fois plus petite). Les variables situées hors de cette fenêtre sont fixées à $0$ avant la résolution :
 
-### Benefits
-
-The extended formulation provides:
-
-1. Support for routes longer than the number of physical bins.
-2. Greater flexibility in workload distribution.
-3. A linear mathematical formulation compatible with MILP solvers.
-4. An extended solution space for multi-cycle sorting.
+$$x_{j,k'}^{(r)} = 0 \qquad \forall k' \notin P^{(r)},\; \forall j \in M(r)$$
 
 ---
 
-## 5. Contribution II — Dynamic Windowing
+## 3. Formulation mathématique (PLNE)
 
-### The Scalability Challenge
+### Ensembles, paramètres et variables de décision
+* $R = \{1, \dots, |R|\}$ : ensemble des tournées.
+* $M(r) = \{1, \dots, |M(r)|\}$ : ensemble ordonné des plis de la tournée $r \in R$.
+* $v_j^{(r)}$ : volume (épaisseur / charge) du pli $j \in M(r)$.
+* $O = \{1, \dots, |O|\}$ : ensemble des sorties physiques (bacs).
+* $L^* = \frac{1}{|O|} \sum_{r \in R} \sum_{j \in M(r)} v_j^{(r)}$ : charge idéale parfaitement équilibrée par bac.
+* $x_{j,k'}^{(r)} \in \{0,1\}$ : vaut $1$ si le pli $j$ de la tournée $r$ est affecté à la position virtuelle $k' \in \mathcal{K}$, $0$ sinon.
+* $L_k \ge 0$ : charge totale du bac physique $k \in O$.
+* $z_k \ge 0$ : écart absolu $|L_k - L^*|$.
 
-Introducing virtual positions increases the number of binary assignment variables.
+### Fonction objectif et contraintes
+Minimisation de la **Déviation Absolue Moyenne (MAD)** :
 
-A direct implementation can produce a large search space, particularly for instances containing many routes and multiple sorting cycles.
+$$\min \; \frac{1}{|O|} \sum_{k \in O} z_k$$
 
-However, smaller routes do not necessarily need access to all virtual positions.
-
-### Proposed Strategy
-
-For each route `r`, we define a restricted set of eligible virtual positions:
-
-$$
-P(r)\subseteq K
-$$
-
-Assignments outside this window are forbidden:
-
-$$
-x_{r,j,k'}=0
-\qquad \forall k'\notin P(r)
-$$
-
-The window size is determined using a cubic ratio:
-
-$$
-\rho(r)=
-\left(
-\frac{|M(r)|}{m_{\max}}
-\right)^3
-$$
-
-where:
-
-$$
-m_{\max}=\max_{r\in R}|M(r)|
-$$
-
-The number of eligible positions is:
-
-$$
-|P(r)|=
-\max\left(
-|M(r)|,
-\left\lfloor \rho(r)K_{\max}\right\rfloor
-\right)
-$$
-
-The window is centered around the route's natural median position.
-
-### Why a Cubic Ratio?
-
-The cubic exponent strongly differentiates short and long routes.
-
-For example, a route half the size of the longest route receives a ratio of:
-
-$$
-\rho(r)=\left(\frac12\right)^3=\frac18
-$$
-
-This significantly reduces its eligible assignment positions.
-
-### Computational Impact
-
-Dynamic windowing reduces the number of active variables before the optimization process.
-
-On selected large instances, the experiments report reductions between approximately 85% and 92%.
-
-However, reducing the assignment domain introduces a trade-off: optimality for the restricted model does not necessarily imply optimality for the unrestricted virtual-position formulation.
+Sous contraintes :
+1. **Affectation unique :**
+   $$\sum_{k' \in \mathcal{K}} x_{j,k'}^{(r)} = 1 \qquad \forall r \in R,\; \forall j \in M(r)$$
+2. **Non-chevauchement par tournée et position :**
+   $$\sum_{j \in M(r)} x_{j,k'}^{(r)} \le 1 \qquad \forall r \in R,\; \forall k' \in \mathcal{K}$$
+3. **Précédence stricte :**
+   $$1 + \sum_{k' \in \mathcal{K}} k' \cdot x_{j,k'}^{(r)} \le \sum_{k' \in \mathcal{K}} k' \cdot x_{j+1,k'}^{(r)} \qquad \forall r \in R,\; \forall j \in M(r) \setminus \{|M(r)|\}$$
+4. **Calcul des charges physiques par projection :**
+   $$L_k = \sum_{r \in R} \sum_{j \in M(r)} \sum_{s(k') = k} v_j^{(r)} \cdot x_{j,k'}^{(r)} \qquad \forall k \in O$$
+5. **Linéarisation de la valeur absolue :**
+   $$-z_k \le L_k - L^* \le z_k \qquad \forall k \in O$$
+6. **Restriction par fenêtrage :**
+   $$x_{j,k'}^{(r)} = 0 \qquad \forall k' \notin P^{(r)},\; \forall j \in M(r)$$
 
 ---
 
-## 6. Implementation
+## 4. Implémentation et organisation du dépôt
 
-The main optimization model is implemented using:
-
-| Component | Technology |
+### Environnement logiciel
+| Composant | Technologie |
 |---|---|
-| Language | Julia 1.10.3 |
-| Modeling framework | JuMP 1.23.5 |
-| Main MILP solver | Gurobi 12.0.0 |
-| Alternative solver in experimental files | HiGHS |
-| Optimization approach | Mixed-Integer Linear Programming |
-| Time limit | 300 seconds |
-| Target relative MIP gap | 0.0001 |
+| Langage | Julia 1.10.3 |
+| Modélisation mathématique | JuMP 1.23.5 |
+| Solveur PLNE principal | Gurobi 12.0.0 |
+| Solveur alternatif (scripts annexes) | HiGHS |
+| Limite de temps | 300 secondes |
+| Gap relatif cible (`MIPGap`) | $10^{-4}$ (`0.0001`) |
 
-### Repository Structure
-
+### Arborescence du projet
 ```text
-postal-sorting-optimization/
+.
 ├── main.jl
 ├── v2.jl
 ├── v4.jl
@@ -357,247 +134,78 @@ postal-sorting-optimization/
 └── README.md
 ```
 
-The repository contains:
+### Fonctionnement du pipeline
+* **Chargement des données (`load_instance`) :** lit les fichiers texte des instances et construit les ensembles d'indices $M[r]$ ainsi que les volumes $v[r][j]$.
+* **Calcul des paramètres dérivés :** détermine la charge cible $L^*$, la solution de référence naïve (*left-aligned*), le nombre maximal de positions virtuelles $K_{\max}$ et les fenêtres $P^{(r)}$.
+* **Résolution et indicateurs :** construit le modèle **JuMP**, fixe les variables hors fenêtre à zéro, lance **Gurobi** et mesure la MAD naïve, la MAD optimisée, le gain relatif $\frac{f_1^{\text{naive}} - f_1^{\text{opt}}}{f_1^{\text{naive}}} \times 100$, le $\text{MIPGap}$ et la distribution finale des charges par bac.
 
-- Julia implementations of optimization models.
-- Benchmark instances.
-- Experimental execution logs.
-- A batch execution script.
-- Supporting technical documentation.
+### Installation et exécution
+```bash
+git clone https://github.com/Tikinas/TRI-LA-POSTE-.git
+cd TRI-LA-POSTE-
+```
 
-The Julia scripts include different development and experimental variants.
-
----
-
-## 7. Getting Started
-
-### Requirements
-
-Install Julia and ensure that a compatible MILP solver is available.
-
-The main implementation requires Gurobi and an appropriate license.
-
-### Install Julia Dependencies
-
-Open the Julia REPL and run:
-
+Installation des dépendances Julia depuis le REPL :
 ```julia
 using Pkg
-
-Pkg.add("JuMP")
-Pkg.add("Gurobi")
-Pkg.add("HiGHS")
+Pkg.add(["JuMP", "Gurobi", "HiGHS"])
 ```
 
-### Run the Main Model
-
-Clone the repository:
-
-```bash
-git clone https://github.com/Tikinas/postal-sorting-optimization.git
-cd postal-sorting-optimization
-```
-
-Run the main implementation:
-
+Exécution du script principal :
 ```bash
 julia main.jl
 ```
 
-By default, the main script loads:
-
-```text
-compacte/instanceChunk_1_O40_R40_C205_opt_1.txt
-```
-
-To test a different instance, modify the path supplied to `load_instance()` in `main.jl`.
-
-### Important Execution Note
-
-The current `run_all.sh` references a development script named `v5.jl`, which is not included in the repository archive used to prepare this README.
-
-Therefore, the batch script requires correction before it can be used to reproduce the full benchmark.
+*Note technique :* `main.jl` charge par défaut `compacte/instanceChunk_1_O40_R40_C205_opt_1.txt` (modifiable dans l'appel à `load_instance()`). Si tu utilises `run_all.sh`, vérifie les noms des scripts appelés (par exemple `v5.jl` s'il n'est pas présent dans la branche courante).
 
 ---
 
-## 8. Experimental Evaluation
+## 5. Résultats expérimentaux
 
-### Benchmark Families
+### Familles d'instances testées
+* **Chunk :** instances régulières avec des volumes de courrier homogènes entre tournées.
+* **Contained :** instances plus contraintes avec des plis de tailles moyennes, laissant moins de marge d'ajustement.
+* **Skewed :** instances fortement asymétriques où certaines tournées concentrent une grande partie du volume total.
 
-Three families of instances are considered.
+### Tableau de synthèse du benchmark (9 instances — limite 300 s)
 
-**Chunk**
+| Famille | Instance | $|O|$ | $|R|$ | $S$ | MAD naïve | MAD opt. | Gain | Statut | Temps |
+|---|---|---:|---:|---:|---:|---:|---:|---|---:|
+| Chunk | `020-R20` | 20 | 20 | 1 | 73,4 | 0,00 | 100 % | Optimal | < 1 s |
+| Chunk | `040-R40` | 40 | 40 | 1 | 159,6 | 0,10 | 99,9 % | Temps limite | 300 s |
+| Chunk | `040-R100` | 40 | 100 | 5 | 360,0 | 0,05 | ≈ 100 % | Temps limite | 300 s |
+| Contained | `020-R40` | 20 | 40 | 2 | 121,7 | 0,00 | 100 % | Optimal | < 1 s |
+| Contained | `040-R40` | 40 | 40 | 1 | 130,4 | 0,00 | 100 % | Optimal | < 1 s |
+| Contained | `080-R80` | 80 | 80 | 1 | 277,3 | 84,18 | 69,6 % | Temps limite | 300 s |
+| Skewed | `040-R80` | 40 | 80 | 2 | 517,5 | 0,00 | 100 % | Optimal | < 1 s |
+| Skewed | `040-R100` | 40 | 100 | 5 | 215,15 | 0,00 | 100 % | Optimal | < 300 s |
+| Skewed | `040-R200` | 40 | 200 | 5 | 260,45 | 0,00 | 100 % | Optimal | < 1 s |
 
-Relatively homogeneous workloads, generally favorable to balancing.
+### Expérimentation à grande échelle : `Contained O40-R400`
+* **Configuration :** $|O| = 40$ bacs physiques, $|R| = 400$ tournées réparties sur $10$ sessions, $L^* = 1500,0$, $K_{\max} = 400$.
+* **Réduction par fenêtrage :** élimination de **2 957 814** variables sur **3 200 000** (**92,4 %**), laissant **242 186** variables actives et **31 720** contraintes.
+* **Résultat :** résolution à l'optimalité prouvée avec **$\text{MAD} = 0,0$** ($\text{MIPGap} = 0,0000\,\%$).
 
-**Contained**
-
-More restrictive configurations, potentially harder to optimize.
-
-**Skewed**
-
-Asymmetric workload distributions designed to test model robustness.
-
-### Main Benchmark Results
-
-The following values are reported in the academic research report.
-
-| Instance | Naive MAD | Optimized MAD | Improvement | Solver status |
-|---|---:|---:|---:|---|
-| Chunk O20-R20 | 73.4 | 0.00 | 100% | Optimal |
-| Chunk O40-R40 | 159.6 | 0.10 | 99.9% | Time limit |
-| Chunk O40-R100 | 360.0 | 0.05 | ~100% | Time limit |
-| Contained O20-R40 | 121.7 | 0.00 | 100% | Optimal |
-| Contained O40-R40 | 130.4 | 0.00 | 100% | Optimal |
-| Contained O80-R80 | 277.3 | 84.18 | 69.6% | Time limit |
-| Skewed O40-R80 | 215.15 | 0.00 | 100% | Optimal |
-| Skewed O40-R100 | 260.45 | 0.00 | 100% | Optimal |
-| Skewed O40-R200 | 517.5 | 0.00 | 100% | Optimal |
-
-**Benchmark interpretation**
-
-According to the detailed results table:
-
-- Six instances have an optimal solver status.
-- Three instances reach the 300-second time limit.
-- Eight instances achieve approximately 99.9% or greater improvement.
-- The most difficult reported instance improves workload balance by 69.6%.
-
-The report also discusses an additional large instance, Contained O40-R400, separately from the nine-instance benchmark.
-
-These results describe the optimization runs reported by the project team.
+### Analyse et limites identifiées
+* **Facteur limitant $|O|$ :** la difficulté combinatoire dépend principalement du nombre de sorties physiques $|O|$ plutôt que du nombre de tournées $|R|$ (par exemple `Skewed O40-R200` résolu en `< 1 s` contre `Contained O80-R80` bloqué à la limite de 300 s avec 129 132 variables actives).
+* **Paradoxe du MIPGap à 100 % :** sur `Chunk O40-R40`, `Chunk O40-R100` et `Contained O80-R80`, la relaxation continue donne une borne inférieure égale à $0,0$, ce qui produit mécaniquement un MIPGap affiché de 100 % malgré des solutions entières quasi parfaites (ex. 39 bacs sur 40 à $L^* = 475,0$ et un écart de $\pm 1$ unité sur 2 bacs pour `Chunk O40-R100`).
+* **Perspectives :**
+  * Adapter les heuristiques **Empty-Move** et **Recuit simulé** à l'espace des positions virtuelles (et les utiliser en *warm start* pour Gurobi) pour traiter les configurations industrielles jusqu'à $|O| = 200$.
+  * Resserrer les bornes inférieures (relaxation lagrangienne des contraintes de précédence, décomposition de Benders, inégalités valides exploitant la projection modulo).
+  * Étendre le modèle à l'optimisation du nombre de sessions (*Vector Bin Packing* avec précédence) et au fenêtrage adaptatif.
 
 ---
 
-## 9. Large-Scale Experiment
+## 6. Références
 
-### Contained O40-R400
-
-This experiment investigates scalability for a large number of postal routes.
-
-| Metric | Value |
-|---|---:|
-| Physical output bins | 40 |
-| Delivery routes | 400 |
-| Sorting sessions | 10 |
-| Initial binary variables | 3,200,000 |
-| Eliminated variables | 2,957,814 |
-| Remaining active variables | 242,186 |
-| Variable reduction | 92.4% |
-| Final MAD | 0.0 |
-| Reported solver status | Optimal |
-
-Dynamic windowing significantly reduces the active optimization model.
-
-The experiment illustrates the potential of the proposed formulation for handling large numbers of routes when the number of physical output bins remains manageable.
+1. Braud, E. (2025). *Mail sorting, smoothing and processing at La Poste and their related optimization problems*. Mémoire de Master, University of Turku.
+2. Amann, E. (2023). *Contribution à l'optimisation du tri du courrier : application aux plateformes industrielles*. Thèse de doctorat, Nantes Université.
+3. Chaize, M. (2021). *Modèles d'optimisation pour les machines de tri courrier*. Actes des journées ROADEF.
+4. Rachamadugu, R., & Talbot, B. (1991). *Improving the equality of workload assignments in assembly line balancing*. International Journal of Production Research.
+5. Garey, M. R., & Johnson, D. S. (1979). *Computers and Intractability: A Guide to the Theory of NP-Completeness*. W. H. Freeman.
 
 ---
 
-## 10. Solver Behavior and Limitations
+## Mots-clés
 
-### Difficulty of Large Instances
-
-The computational experiments suggest that the number of physical output bins has a strong influence on solving difficulty.
-
-For example:
-
-- Skewed O40-R200 reaches an optimal solution rapidly.
-- Contained O80-R80 reaches the time limit with 129,132 active variables.
-
-This illustrates the importance of instance structure and formulation size.
-
-### Optimality Gap
-
-On difficult instances, Gurobi may report a high relative MIP gap despite obtaining an excellent feasible solution.
-
-A weak lower bound can prevent the solver from proving optimality within the available time.
-
-Therefore, the following must be distinguished:
-
-- The quality of the best feasible solution.
-- The solver's proof of optimality.
-- The relative optimality gap.
-- The imposed time limit.
-
-### Model Assumptions
-
-The model relies on simplifying assumptions:
-
-- Mail workloads are known in advance.
-- Physical sorting constraints are static.
-- Sorting sessions follow the modeled structure.
-- The benchmark represents controlled experimental conditions.
-
-Further validation would be needed before industrial deployment.
-
----
-
-## 11. Future Research Directions
-
-Several improvements are proposed in the report.
-
-### Heuristic Optimization
-
-Adapt the Empty-Move heuristic and Simulated Annealing to the virtual-position formulation.
-
-### Hybrid Methods
-
-Combine fast heuristic solutions with exact MILP optimization.
-
-A heuristic could provide an initial feasible solution to Gurobi through a warm start.
-
-### Stronger Formulations
-
-Investigate:
-
-- Valid inequalities.
-- Improved lower bounds.
-- Lagrangian relaxation.
-- Benders decomposition.
-
-### Adaptive Windowing
-
-Adjust the eligible positions dynamically according to instance structure and workload distribution.
-
-### Industrial Scalability
-
-Extend the methodology toward larger sorting systems and more complex operational configurations.
-
-These are future research directions, not features currently claimed as implemented.
-
----
-
-## 12. Academic Context
-
-**Institution:** Nantes Université  
-**Program:** Master 1 Computer Science — Optimization and Operations Research  
-**Academic year:** 2025–2026
-
-**Project team:**
-
-- Tikinas Abboud
-- Wissem Benaida
-- Massinissa Sokri
-
-**Supervisor:** Evgeny Gurevsky  
-**Laboratory:** LS2N
-
-The project builds on previous research concerning optimization of postal sorting operations, including the work of Braud (2025) and Amann (2023).
-
-### Selected References
-
-1. Braud, E. (2025). *Mail sorting, smoothing and processing at La Poste and their related optimization problems*. Master's thesis, University of Turku.
-
-2. Amann, E. (2023). *Contribution à l'optimisation du tri du courrier : application aux plateformes industrielles*. Doctoral thesis, Nantes Université.
-
-3. Rachamadugu, R., & Talbot, B. (1991). *Improving the equality of workload assignments in assembly line balancing*. International Journal of Production Research.
-
----
-
-## 13. Research Keywords
-
-`Operations Research` `Mixed-Integer Programming`
-`MILP` `Combinatorial Optimization`
-`Julia` `JuMP` `Gurobi`
-`Logistics Optimization` `Workload Balancing`
-`Mathematical Modeling` `Dynamic Windowing`
+`Recherche Opérationnelle` · `PLNE` · `MILP` · `Optimisation Combinatoire` · `Julia` · `JuMP` · `Gurobi` · `Lissage de Charge` · `Positions Virtuelles` · `Fenêtrage Dynamique`
